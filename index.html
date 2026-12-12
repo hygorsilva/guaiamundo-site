@@ -522,6 +522,13 @@ section{scroll-margin-top:90px}
   .cform{padding:26px 20px}
   .cta-inner.next{padding:88px 0 64px}
 }
+
+/* ---------- vídeo do hero: entra após 5 s sem interação ---------- */
+.hero .media > video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s ease;pointer-events:none}
+.hero.vid .media > video{opacity:.5}
+.hero .media > canvas{transition:opacity 1.4s ease}
+.hero.vid .media > canvas{opacity:0}
+@media (prefers-reduced-motion: reduce){.hero .media > video{display:none}}
 </style>
 
 <!-- Ícones -->
@@ -593,6 +600,7 @@ section{scroll-margin-top:90px}
 <rect width="1440" height="900" fill="url(#dots)" opacity=".5"/>
 </svg>
     <canvas id="heroGL"></canvas>
+    <video id="heroVid" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"><source src="video/hero.mp4" type="video/mp4"></video>
   </div>
 
   <div class="hero-inner">
@@ -754,7 +762,7 @@ section{scroll-margin-top:90px}
   </div>
 </section>
 
-<!-- ======================= O QUE ACONTECE DEPOIS + RODAPÉ ======================= -->
+<!-- ======================= RODAPÉ ======================= -->
 <section id="depois" class="cta on-dark">
   <div class="media grain" id="ctaMedia" aria-hidden="true">
     <svg viewBox="0 0 1440 1200" preserveAspectRatio="xMidYMid slice"><defs>
@@ -770,15 +778,6 @@ section{scroll-margin-top:90px}
 <path d="M-100 820 C 240 680, 520 960, 760 820 S 1240 680, 1540 890 L 1540 1300 L -100 1300 Z" fill="#03624C" opacity="0.9" filter="url(#cSoft)"/><path d="M-100 880 C 240 700, 520 1060, 760 880 S 1240 700, 1540 970 L 1540 1300 L -100 1300 Z" fill="#2CC295" opacity="0.55" filter="url(#cSoft)"/><path d="M-100 930 C 240 810, 520 1050, 760 930 S 1240 810, 1540 990 L 1540 1300 L -100 1300 Z" fill="#36FE01" opacity="0.35" filter="url(#cSoft)"/><path d="M-100 990 C 240 830, 520 1150, 760 990 S 1240 830, 1540 1070 L 1540 1300 L -100 1300 Z" fill="#F1F7F6" opacity="0.18" filter="url(#cSoft)"/><path d="M-100 1050 C 240 910, 520 1190, 760 1050 S 1240 910, 1540 1120 L 1540 1300 L -100 1300 Z" fill="#03624C" opacity="0.9" filter="url(#cSoft)"/>
 <rect width="1440" height="1200" fill="url(#dots)" opacity=".35"/></svg>
     <canvas id="ctaGL"></canvas>
-  </div>
-  <div class="cta-inner next">
-    <h2 class="h2 reveal" data-t="x29">O que acontece <span class="serif">depois</span>.</h2>
-    <p class="nlead reveal d1" data-t="x30">Toda pauta segue o mesmo caminho até virar, ou não, uma publicação.</p>
-    <div class="tl">
-      <div class="tli reveal"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg></span><span class="k" data-t="x31">01 — LEITURA</span><h3 data-t="x32">A redação lê a sua mensagem</h3><p data-t="x33">Toda pauta é lida por gente. Se faltar alguma informação, a gente responde com perguntas.</p></div>
-      <div class="tli reveal d1"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span><span class="k" data-t="x34">02 — APURAÇÃO</span><h3 data-t="x35">A gente vai na fonte</h3><p data-t="x36">Conversa com quem faz, documento, dado público. Anúncio sem contexto não vira notícia.</p></div>
-      <div class="tli reveal d2"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M9 12h6M9 15.5h6"/></svg></span><span class="k" data-t="x37">03 — PUBLICAÇÃO</span><h3 data-t="x38">Vira publicação, com crédito</h3><p data-t="x39">Se a história se sustenta, ela sai no Instagram e no site, com a fonte linkada.</p></div>
-    </div>
   </div>
   <footer class="footer">
     <div class="f-top"><span>© <span id="year">2026</span> Guaiamundo</span><hr><span data-t="o0">IA e tecnologia, sem hype</span></div>
@@ -1233,6 +1232,24 @@ section{scroll-margin-top:90px}
   });
 
   $('#year').textContent = new Date().getFullYear();
+})();
+</script>
+
+<script>
+(function(){
+  var v=document.getElementById('heroVid'),hero=document.querySelector('.hero');
+  if(!v||!hero||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var t,on=false,vis=true;
+  function show(){ if(!vis||document.hidden)return; v.preload='auto';
+    var p=v.play(); (p&&p.then?p:Promise.resolve()).then(function(){on=true;hero.classList.add('vid');}).catch(function(){}); }
+  function hide(){ if(!on)return; on=false; hero.classList.remove('vid');
+    setTimeout(function(){ if(!on){v.pause();} },1500); }
+  function arm(){ clearTimeout(t); t=setTimeout(show,5000); }
+  function poke(){ hide(); arm(); }
+  ['pointermove','pointerdown','wheel','scroll','keydown','touchstart'].forEach(function(e){ addEventListener(e,poke,{passive:true}); });
+  document.addEventListener('visibilitychange',function(){ if(document.hidden){hide();clearTimeout(t);} else arm(); });
+  new IntersectionObserver(function(es){ vis=es[0].isIntersecting; if(!vis){hide();clearTimeout(t);} else arm(); }).observe(hero);
+  arm();
 })();
 </script>
 </body>
