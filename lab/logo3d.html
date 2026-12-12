@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>teste logo 3D</title>
+<style>body{margin:0;display:flex;flex-wrap:wrap;gap:8px;padding:8px;font:13px system-ui;background:#ccc}
+.cell{width:250px;text-align:center}.cell .w{position:relative;width:250px;height:250px}.cell svg{display:none}.cell canvas{width:250px;height:250px;display:block}
+.l{background:#F1F7F6}.d{background:#021B1A;color:#fff}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.min.js"}}</script>
+</head><body>
+<div id="tpl" hidden></div>
+<script type="module">
+import mount from '../js/logo3d.js';
+const src = await fetch('../index.html').then(r => r.text());
+const m = src.match(/<svg class="brand-sym"[\s\S]*?<\/svg>/)[0];
+const times = [0, 2.16, 2.30, 2.36, 2.56, 2.74];
+const apis = [];
+for (const [cls, color] of [['l', '#03624C'], ['d', '#36FE01']]) for (const t of times) {
+  const c = document.createElement('div'); c.className = 'cell ' + cls;
+  c.innerHTML = `<div class="w">${m}<canvas></canvas></div><div>${t}s</div>`;
+  document.body.appendChild(c);
+  const api = mount(c.querySelector('.w'), { color, paused: true, maxDpr: 1, dist: 6.6 });
+  api.at(t, 0.9); apis.push(api);
+}
+document.title = 'pronto';
+</script></body></html>
