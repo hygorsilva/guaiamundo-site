@@ -40,12 +40,12 @@ function qTrack(name, keys) {
 function pinchClip() {
   const claw = qTrack('claw.quaternion', [
     [0, 0, 0, 0], [1.96, 0, 0, 0],
-    [2.16, 0, 0.10, 0.16],                 // abre mais um pouco (antecipação)
-    [2.30, 0, -0.30, -0.70],               // fecha girando para fora do plano
-    [2.36, 0, -0.34, -0.76],               // passa um pouco do ponto (impacto)
-    [2.56, 0, -0.28, -0.68],               // segura fechada
-    [2.74, 0, 0.06, 0.09],                 // reabre e passa do ponto
-    [2.88, 0, -0.02, -0.03], [3, 0, 0, 0],
+    [2.16, 0, -0.10, -0.16],               // abre mais um pouco (antecipação)
+    [2.30, 0, 0.30, 0.70],                 // fecha girando para fora do plano
+    [2.36, 0, 0.34, 0.76],                 // passa um pouco do ponto (impacto)
+    [2.56, 0, 0.28, 0.68],                 // segura fechada
+    [2.74, 0, -0.06, -0.09],               // reabre e passa do ponto
+    [2.88, 0, 0.02, 0.03], [3, 0, 0, 0],
   ]);
   const body = qTrack('pinch.quaternion', [
     [0, 0, 0, 0], [1.96, 0, 0, 0],
