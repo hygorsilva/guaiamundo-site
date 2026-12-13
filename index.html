@@ -419,10 +419,39 @@ section{scroll-margin-top:90px}
 .hpost-title{font-size:clamp(36px,4.2vw,64px);line-height:1;letter-spacing:-.045em;font-weight:500;margin:0 0 20px}
 .hpost-title .serif{letter-spacing:-.02em}
 .hpost p{max-width:44ch;font-size:16.5px;color:rgba(241,247,246,.8);margin:0 0 32px}
-.hpost-cover{flex:none;height:min(78%,520px);aspect-ratio:4/5;border-radius:22px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.6),0 0 0 1px rgba(241,247,246,.12);transform:rotate(2deg)}
-.hpost-cover img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
-.hpost.is-on .hpost-cover{animation:hcoverIn .9s cubic-bezier(.22,1,.36,1) both}
-@keyframes hcoverIn{from{opacity:0;transform:translateY(24px) rotate(5deg) scale(.96)}to{opacity:1;transform:rotate(2deg)}}
+/* fundo de cada destaque: a capa desfocada */
+.hbgs{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.hbg{position:absolute;inset:-60px;background-size:cover;background-position:center;filter:blur(48px) saturate(1.25) brightness(.62);transform:scale(1.1);opacity:0;transition:opacity 1s ease}
+.hbg.is-on{opacity:1}
+/* galeria 3D das capas */
+.hgal{--gh:min(40vh,300px);--gx:calc(var(--gh) * 1.02);position:absolute;z-index:3;top:41%;right:calc(var(--thumb) + 56px + 250px);width:0;height:var(--gh);transform:translateY(-50%)}
+.gcard{position:absolute;left:0;top:0;height:var(--gh);aspect-ratio:var(--ar);margin:0;padding:0;border:0;border-radius:18px;overflow:hidden;background:#032221;cursor:pointer;translate:-50% 0;box-shadow:0 30px 60px -28px rgba(0,0,0,.7),0 0 0 1px rgba(241,247,246,.1);transition:transform .95s cubic-bezier(.22,1,.36,1),filter .95s cubic-bezier(.22,1,.36,1),opacity .95s cubic-bezier(.22,1,.36,1)}
+.gcard img{height:100%;width:100%;display:block;object-fit:contain;background:#021B1A}
+.gcard[data-d="0"]{transform:perspective(900px) translate3d(0,0,0) rotateY(0deg) scale(1);z-index:10;opacity:1;filter:blur(0)}
+.gcard[data-d="1"]{transform:perspective(900px) translate3d(var(--gx),0,-600px) rotateY(-25deg) scale(.82);z-index:8;opacity:.6;filter:blur(2.5px)}
+.gcard[data-d="-1"]{transform:perspective(900px) translate3d(calc(var(--gx) * -1),0,-600px) rotateY(25deg) scale(.82);z-index:8;opacity:.6;filter:blur(2.5px)}
+.gcard[data-d="2"]{transform:perspective(900px) translate3d(calc(var(--gx) * 1.5),0,-1100px) rotateY(-35deg) scale(.7);z-index:6;opacity:0;filter:blur(6px);pointer-events:none}
+.gcard[data-d="-2"]{transform:perspective(900px) translate3d(calc(var(--gx) * -1.5),0,-1100px) rotateY(35deg) scale(.7);z-index:6;opacity:0;filter:blur(6px);pointer-events:none}
+.gcard[data-d="1"]:hover,.gcard[data-d="-1"]:hover{opacity:.85;filter:blur(1px)}
+.gcard:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.gbrand{display:grid;place-items:center;align-content:center;gap:18px;width:100%;height:100%;background:radial-gradient(120% 120% at 80% 10%,#2CC295 0%,#03624C 38%,#021B1A 80%)}
+.gb-sym{width:30%;height:auto;color:#36FE01}
+.gb-word{width:52%;height:auto;color:#F1F7F6}
+.gcount{position:absolute;left:0;top:calc(100% + 18px);translate:-50% 0;white-space:nowrap;font:500 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;color:rgba(241,247,246,.55)}
+.gcount b{font-weight:500;color:#F1F7F6}
+.hpost{justify-content:flex-start}
+.hpost-txt{max-width:min(520px,40vw)}
+.hero-stats{position:relative;z-index:4}
+@media (max-width:1100px){.hgal{--gh:280px;right:calc(var(--thumb) + 40px + 190px)}}
+@media (max-width:900px){
+  .hgal{--gh:210px;--gx:calc(var(--gh) * .95);top:72px;right:auto;left:50%;transform:none}
+  .hero .hero-inner.hslide{padding-top:calc(72px + 210px + 54px)}
+  .hpost{justify-content:flex-end;align-items:flex-end;padding:0 20px 28px}
+  .hpost-txt{max-width:none}
+  .gcount{top:calc(100% + 12px)}
+}
+@media (prefers-reduced-motion: reduce){.gcard,.hbg{transition:none}}
+
 .hero-dim{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(2,27,26,.82) 0%,rgba(2,27,26,.55) 55%,rgba(2,27,26,.35) 100%);opacity:0;transition:opacity .8s ease}
 .hero.is-post .hero-dim{opacity:1}
 .hero.is-post.vid .media > video{opacity:0}
@@ -453,12 +482,10 @@ section{scroll-margin-top:90px}
   .hero-rail::before{bottom:auto;top:0;right:100%;background:radial-gradient(circle at 0 100%,transparent calc(var(--rail-r) - .5px),var(--bg) var(--rail-r))}
   .hero-rail::after{top:100%;right:0;background:radial-gradient(circle at 0 100%,transparent calc(var(--rail-r) - .5px),var(--bg) var(--rail-r))}
   .hbar{left:6px;right:6px;bottom:5px;height:2px}
-  .hpost{flex-direction:column-reverse;align-items:flex-start;justify-content:flex-end;gap:22px;padding:84px 20px 24px}
-  .hpost-cover{height:auto;width:min(58%,220px)}
   .hpost-title{font-size:clamp(30px,8vw,40px)}
   .hpost p{font-size:15px;margin-bottom:22px}
 }
-@media (prefers-reduced-motion: reduce){.hslide,.hslide:not(.is-on){transition:none;transform:none;filter:none}.hpost.is-on .hpost-cover{animation:none}}
+@media (prefers-reduced-motion: reduce){.hslide,.hslide:not(.is-on){transition:none;transform:none;filter:none}}
 </style>
 </head>
 <body>
@@ -697,6 +724,7 @@ section{scroll-margin-top:90px}
     <video id="heroVid" muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1"><source src="video/hero.mp4" type="video/mp4"></video>
   </div>
 
+  <div class="hbgs" aria-hidden="true"><div class="hbg" data-i="1" style="background-image:url(img/ig/Dg0HUpigviC.jpg)"></div><div class="hbg" data-i="2" style="background-image:url(img/ig/Dg0Bi7GiW2q.jpg)"></div><div class="hbg" data-i="3" style="background-image:url(img/ig/DgzwtQ5Ahdk.jpg)"></div><div class="hbg" data-i="4" style="background-image:url(img/ig/DgyQhg0AmA2.jpg)"></div></div>
   <div class="hero-dim" aria-hidden="true"></div>
   <div class="hero-inner hslide is-on" data-i="0">
     <div>
@@ -718,7 +746,6 @@ section{scroll-margin-top:90px}
       <p>A IA da Meta que vai além do chat e executa tarefas reais para quem vende.</p>
       <div class="hero-ctas"><a href="p-Dg0HUpigviC.html" class="btn"><span data-t="x4">Ler a publicação</span><span class="ic"><svg class="arrow"><use href="#arr"/></svg></span></a></div>
     </div>
-    <a href="p-Dg0HUpigviC.html" class="hpost-cover" tabindex="-1"><img src="img/ig/Dg0HUpigviC.jpg" alt="Capa do post: Muse faz 10 tarefas do seu negócio." loading="lazy"></a>
   </div>
   <div class="hslide hpost" data-i="2" aria-hidden="true" inert>
     <div class="hpost-txt">
@@ -727,7 +754,6 @@ section{scroll-margin-top:90px}
       <p>O Gemini Transcribe 1 já gera a legenda automática de todos os vídeos do YouTube, incluindo Shorts.</p>
       <div class="hero-ctas"><a href="p-Dg0Bi7GiW2q.html" class="btn"><span data-t="x4">Ler a publicação</span><span class="ic"><svg class="arrow"><use href="#arr"/></svg></span></a></div>
     </div>
-    <a href="p-Dg0Bi7GiW2q.html" class="hpost-cover" tabindex="-1"><img src="img/ig/Dg0Bi7GiW2q.jpg" alt="Capa do post: Google coloca o Gemini para legendar seu vídeo." loading="lazy"></a>
   </div>
   <div class="hslide hpost" data-i="3" aria-hidden="true" inert>
     <div class="hpost-txt">
@@ -736,7 +762,6 @@ section{scroll-margin-top:90px}
       <p>Teste começa hoje para cerca de 70 mil usuários beta.</p>
       <div class="hero-ctas"><a href="p-DgzwtQ5Ahdk.html" class="btn"><span data-t="x4">Ler a publicação</span><span class="ic"><svg class="arrow"><use href="#arr"/></svg></span></a></div>
     </div>
-    <a href="p-DgzwtQ5Ahdk.html" class="hpost-cover" tabindex="-1"><img src="img/ig/DgzwtQ5Ahdk.jpg" alt="Capa do post: INSS testa IA que entende seu jeito de falar." loading="lazy"></a>
   </div>
   <div class="hslide hpost" data-i="4" aria-hidden="true" inert>
     <div class="hpost-txt">
@@ -745,8 +770,8 @@ section{scroll-margin-top:90px}
       <p>A Anthropic tirou o agente do trabalho da fase de testes. Quem assina Pro, Max, Ultra ou Team já pode usar, sem convite.</p>
       <div class="hero-ctas"><a href="p-DgyQhg0AmA2.html" class="btn"><span data-t="x4">Ler a publicação</span><span class="ic"><svg class="arrow"><use href="#arr"/></svg></span></a></div>
     </div>
-    <a href="p-DgyQhg0AmA2.html" class="hpost-cover" tabindex="-1"><img src="img/ig/DgyQhg0AmA2.jpg" alt="Capa do post: Claude Duet sai da lista de espera." loading="lazy"></a>
   </div>
+  <div class="hgal" aria-label="Capas das publicações em destaque"><button type="button" class="gcard is-brand" data-go="0" style="--ar:1" aria-label="Destaque 1: início"><span class="gbrand"><svg class="gb-sym" viewBox="0 0 86.96 100" aria-hidden="true"><use href="#gm-sym"/></svg><svg class="gb-word" viewBox="0 0 49.008 7" aria-hidden="true"><use href="#word"/></svg></span></button><button type="button" class="gcard" data-go="1" style="--ar:0.8032" aria-label="Destaque 2: Muse faz 10 tarefas do seu negócio."><img src="img/ig/Dg0HUpigviC.jpg" alt="" width="710" height="884" decoding="async"></button><button type="button" class="gcard" data-go="2" style="--ar:0.9988" aria-label="Destaque 3: Google coloca o Gemini para legendar seu vídeo."><img src="img/ig/Dg0Bi7GiW2q.jpg" alt="" width="800" height="801" decoding="async"></button><button type="button" class="gcard" data-go="3" style="--ar:0.9988" aria-label="Destaque 4: INSS testa IA que entende seu jeito de falar."><img src="img/ig/DgzwtQ5Ahdk.jpg" alt="" width="800" height="801" decoding="async"></button><button type="button" class="gcard" data-go="4" style="--ar:0.9988" aria-label="Destaque 5: Claude Duet sai da lista de espera."><img src="img/ig/DgyQhg0AmA2.jpg" alt="" width="800" height="801" decoding="async"></button><div class="gcount"><b>01</b> / 05</div></div>
   <nav class="hero-rail" aria-label="Destaques"><button type="button" class="hthumb is-on" data-go="0" aria-label="Destaque 1 de 5: início" aria-current="true"><span class="hthumb-brand"><svg viewBox="0 0 86.96 100" aria-hidden="true"><use href="#gm-sym"/></svg></span><i class="hbar"></i></button><button type="button" class="hthumb" data-go="1" aria-label="Destaque 2 de 5: Muse faz 10 tarefas do seu negócio."><img src="img/ig/Dg0HUpigviC.jpg" alt="" loading="lazy"><i class="hbar"></i></button><button type="button" class="hthumb" data-go="2" aria-label="Destaque 3 de 5: Google coloca o Gemini para legendar seu vídeo."><img src="img/ig/Dg0Bi7GiW2q.jpg" alt="" loading="lazy"><i class="hbar"></i></button><button type="button" class="hthumb" data-go="3" aria-label="Destaque 4 de 5: INSS testa IA que entende seu jeito de falar."><img src="img/ig/DgzwtQ5Ahdk.jpg" alt="" loading="lazy"><i class="hbar"></i></button><button type="button" class="hthumb" data-go="4" aria-label="Destaque 5 de 5: Claude Duet sai da lista de espera."><img src="img/ig/DgyQhg0AmA2.jpg" alt="" loading="lazy"><i class="hbar"></i></button></nav>
 </section>
 
@@ -1380,11 +1405,18 @@ section{scroll-margin-top:90px}
   var slides=[].slice.call(hero.querySelectorAll('.hslide')), thumbs=[].slice.call(hero.querySelectorAll('.hthumb')), rail=hero.querySelector('.hero-rail');
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, DUR=7000, cur=0, t=null, left=DUR, started=0, paused=false, vis=true;
   hero.style.setProperty('--hdur',DUR/1000+'s');
+  var cards=[].slice.call(hero.querySelectorAll('.gcard')), bgs=[].slice.call(hero.querySelectorAll('.hbg')), cnt=hero.querySelector('.gcount b'), NN=cards.length;
+  function place(){
+    cards.forEach(function(c,k){ var d=((k-cur)%NN+NN)%NN; if(d>NN/2) d-=NN; c.dataset.d=d; c.tabIndex=(Math.abs(d)<=1)?0:-1; if(d===0) c.setAttribute('aria-current','true'); else c.removeAttribute('aria-current'); });
+    bgs.forEach(function(b){ b.classList.toggle('is-on',+b.dataset.i===cur); });
+    if(cnt) cnt.textContent=(cur<9?'0':'')+(cur+1);
+  }
+  cards.forEach(function(c){ c.addEventListener('click',function(){ var go=+c.dataset.go; if(go===cur){ var a=slides[cur].querySelector('a.btn'); if(a&&cur!==0) location.href=a.getAttribute('href'); } else show(go,true); }); });
   function show(i,user){
     i=(i+slides.length)%slides.length; if(i===cur&&!user) return;
     slides.forEach(function(s,k){var on=k===i; s.classList.toggle('is-on',on); if(on){s.removeAttribute('aria-hidden');s.removeAttribute('inert');}else{s.setAttribute('aria-hidden','true');s.setAttribute('inert','');}});
     thumbs.forEach(function(b,k){var on=k===i; b.classList.toggle('is-on',on); if(on)b.setAttribute('aria-current','true'); else b.removeAttribute('aria-current');});
-    hero.classList.toggle('is-post',i!==0); cur=i; restart();
+    hero.classList.toggle('is-post',i!==0); cur=i; place(); restart();
   }
   function restart(){ clearTimeout(t); left=DUR; rail.classList.remove('is-run'); void rail.offsetWidth; if(!reduce){ rail.classList.add('is-run'); if(!paused&&vis) arm(); } }
   function arm(){ started=Date.now(); clearTimeout(t); t=setTimeout(function(){ show(cur+1); },left); }
@@ -1396,7 +1428,7 @@ section{scroll-margin-top:90px}
   rail.addEventListener('focusin',pause); rail.addEventListener('focusout',function(e){ if(!rail.contains(e.relatedTarget)) resume(); });
   new IntersectionObserver(function(es){ vis=es[0].isIntersecting; if(!vis){ pause(); paused=false; } else if(!paused&&!reduce){ hero.classList.remove('is-paused'); arm(); } }).observe(hero);
   document.addEventListener('visibilitychange',function(){ if(document.hidden){ pause(); } else { resume(); } });
-  restart();
+  place(); restart();
 })();
 </script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.min.js"}}</script>

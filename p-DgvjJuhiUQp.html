@@ -419,10 +419,39 @@ section{scroll-margin-top:90px}
 .hpost-title{font-size:clamp(36px,4.2vw,64px);line-height:1;letter-spacing:-.045em;font-weight:500;margin:0 0 20px}
 .hpost-title .serif{letter-spacing:-.02em}
 .hpost p{max-width:44ch;font-size:16.5px;color:rgba(241,247,246,.8);margin:0 0 32px}
-.hpost-cover{flex:none;height:min(78%,520px);aspect-ratio:4/5;border-radius:22px;overflow:hidden;box-shadow:0 40px 80px -30px rgba(0,0,0,.6),0 0 0 1px rgba(241,247,246,.12);transform:rotate(2deg)}
-.hpost-cover img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
-.hpost.is-on .hpost-cover{animation:hcoverIn .9s cubic-bezier(.22,1,.36,1) both}
-@keyframes hcoverIn{from{opacity:0;transform:translateY(24px) rotate(5deg) scale(.96)}to{opacity:1;transform:rotate(2deg)}}
+/* fundo de cada destaque: a capa desfocada */
+.hbgs{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.hbg{position:absolute;inset:-60px;background-size:cover;background-position:center;filter:blur(48px) saturate(1.25) brightness(.62);transform:scale(1.1);opacity:0;transition:opacity 1s ease}
+.hbg.is-on{opacity:1}
+/* galeria 3D das capas */
+.hgal{--gh:min(40vh,300px);--gx:calc(var(--gh) * 1.02);position:absolute;z-index:3;top:41%;right:calc(var(--thumb) + 56px + 250px);width:0;height:var(--gh);transform:translateY(-50%)}
+.gcard{position:absolute;left:0;top:0;height:var(--gh);aspect-ratio:var(--ar);margin:0;padding:0;border:0;border-radius:18px;overflow:hidden;background:#032221;cursor:pointer;translate:-50% 0;box-shadow:0 30px 60px -28px rgba(0,0,0,.7),0 0 0 1px rgba(241,247,246,.1);transition:transform .95s cubic-bezier(.22,1,.36,1),filter .95s cubic-bezier(.22,1,.36,1),opacity .95s cubic-bezier(.22,1,.36,1)}
+.gcard img{height:100%;width:100%;display:block;object-fit:contain;background:#021B1A}
+.gcard[data-d="0"]{transform:perspective(900px) translate3d(0,0,0) rotateY(0deg) scale(1);z-index:10;opacity:1;filter:blur(0)}
+.gcard[data-d="1"]{transform:perspective(900px) translate3d(var(--gx),0,-600px) rotateY(-25deg) scale(.82);z-index:8;opacity:.6;filter:blur(2.5px)}
+.gcard[data-d="-1"]{transform:perspective(900px) translate3d(calc(var(--gx) * -1),0,-600px) rotateY(25deg) scale(.82);z-index:8;opacity:.6;filter:blur(2.5px)}
+.gcard[data-d="2"]{transform:perspective(900px) translate3d(calc(var(--gx) * 1.5),0,-1100px) rotateY(-35deg) scale(.7);z-index:6;opacity:0;filter:blur(6px);pointer-events:none}
+.gcard[data-d="-2"]{transform:perspective(900px) translate3d(calc(var(--gx) * -1.5),0,-1100px) rotateY(35deg) scale(.7);z-index:6;opacity:0;filter:blur(6px);pointer-events:none}
+.gcard[data-d="1"]:hover,.gcard[data-d="-1"]:hover{opacity:.85;filter:blur(1px)}
+.gcard:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.gbrand{display:grid;place-items:center;align-content:center;gap:18px;width:100%;height:100%;background:radial-gradient(120% 120% at 80% 10%,#2CC295 0%,#03624C 38%,#021B1A 80%)}
+.gb-sym{width:30%;height:auto;color:#36FE01}
+.gb-word{width:52%;height:auto;color:#F1F7F6}
+.gcount{position:absolute;left:0;top:calc(100% + 18px);translate:-50% 0;white-space:nowrap;font:500 12px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;color:rgba(241,247,246,.55)}
+.gcount b{font-weight:500;color:#F1F7F6}
+.hpost{justify-content:flex-start}
+.hpost-txt{max-width:min(520px,40vw)}
+.hero-stats{position:relative;z-index:4}
+@media (max-width:1100px){.hgal{--gh:280px;right:calc(var(--thumb) + 40px + 190px)}}
+@media (max-width:900px){
+  .hgal{--gh:210px;--gx:calc(var(--gh) * .95);top:72px;right:auto;left:50%;transform:none}
+  .hero .hero-inner.hslide{padding-top:calc(72px + 210px + 54px)}
+  .hpost{justify-content:flex-end;align-items:flex-end;padding:0 20px 28px}
+  .hpost-txt{max-width:none}
+  .gcount{top:calc(100% + 12px)}
+}
+@media (prefers-reduced-motion: reduce){.gcard,.hbg{transition:none}}
+
 .hero-dim{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(2,27,26,.82) 0%,rgba(2,27,26,.55) 55%,rgba(2,27,26,.35) 100%);opacity:0;transition:opacity .8s ease}
 .hero.is-post .hero-dim{opacity:1}
 .hero.is-post.vid .media > video{opacity:0}
@@ -453,12 +482,10 @@ section{scroll-margin-top:90px}
   .hero-rail::before{bottom:auto;top:0;right:100%;background:radial-gradient(circle at 0 100%,transparent calc(var(--rail-r) - .5px),var(--bg) var(--rail-r))}
   .hero-rail::after{top:100%;right:0;background:radial-gradient(circle at 0 100%,transparent calc(var(--rail-r) - .5px),var(--bg) var(--rail-r))}
   .hbar{left:6px;right:6px;bottom:5px;height:2px}
-  .hpost{flex-direction:column-reverse;align-items:flex-start;justify-content:flex-end;gap:22px;padding:84px 20px 24px}
-  .hpost-cover{height:auto;width:min(58%,220px)}
   .hpost-title{font-size:clamp(30px,8vw,40px)}
   .hpost p{font-size:15px;margin-bottom:22px}
 }
-@media (prefers-reduced-motion: reduce){.hslide,.hslide:not(.is-on){transition:none;transform:none;filter:none}.hpost.is-on .hpost-cover{animation:none}}
+@media (prefers-reduced-motion: reduce){.hslide,.hslide:not(.is-on){transition:none;transform:none;filter:none}}
 </style>
 <script>try{var t=localStorage.getItem('gm-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
