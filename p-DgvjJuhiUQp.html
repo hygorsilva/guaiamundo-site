@@ -447,8 +447,8 @@ section{scroll-margin-top:90px}
 .hero-stats{position:relative;z-index:4}
 @media (max-width:1100px){.hgal{--gh:300px;left:calc(50% + 110px)}}
 @media (max-width:900px){
-  .hgal{--gh:210px;--gx:calc(var(--gh) * .95);top:72px;left:50%;transform:none}
-  .hero .hero-inner.hslide{padding-top:calc(72px + 210px + 54px)}
+  .hgal{--gh:210px;--gx:calc(var(--gh) * .95);top:118px;left:50%;transform:none}
+  .hero .hero-inner.hslide{padding-top:calc(118px + 210px + 58px)}
   .hpost{justify-content:flex-end;align-items:flex-end;padding:0 20px 28px}
   .hpost-txt{max-width:none}
   .gcount{top:calc(100% + 12px)}
@@ -489,6 +489,18 @@ section{scroll-margin-top:90px}
   .hpost p{font-size:15px;margin-bottom:22px}
 }
 @media (prefers-reduced-motion: reduce){.hslide,.hslide:not(.is-on){transition:none;transform:none;filter:none}}
+
+.gcard[data-d="3"],.gcard[data-d="-3"]{transform:perspective(900px) translate3d(0,0,-1400px) scale(.6);z-index:4;opacity:0;filter:blur(6px);pointer-events:none}
+/* ---------- "Como a gente trabalha" mais enxuto no computador ---------- */
+@media (min-width:901px){
+  .approach .wrap{padding:72px 0 64px}
+  .steps{margin-top:40px;align-items:start}
+  .step:nth-child(n){margin:0}
+  .step{padding:0 24px 4px}
+  .step .bit{width:36px;height:36px;margin-bottom:14px}
+  .step h4{margin:10px 0 6px}
+  .step p{font-size:14px}
+}
 </style>
 <script>try{var t=localStorage.getItem('gm-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
