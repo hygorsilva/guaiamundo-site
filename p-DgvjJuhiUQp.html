@@ -520,6 +520,27 @@ section{scroll-margin-top:90px}
   transition:opacity 300ms cubic-bezier(.22,1,.36,1)}
 .tilt.is-hover .post-glare{opacity:.9}
 @media (prefers-reduced-motion: reduce){.tilt>.post,.tilt .post-img img,.tilt .post-meta,.tilt .post h4,.tilt .post p,.tilt .post .ig{transform:none !important;transition:none !important}}
+
+/* ---------- cards verdes ao passar o mouse também no modo claro ---------- */
+.post:hover{background:#36FE01;color:#021B1A;box-shadow:0 24px 60px -30px rgba(54,254,1,.55)}
+.post:hover .post-meta,.post:hover p{color:rgba(2,27,26,.78)}
+.post:hover .ig,.post:hover h4{color:#021B1A}
+/* ---------- marca-texto animado nas palavras em destaque dos títulos ---------- */
+h1 .serif,h2 .serif{background-image:linear-gradient(#36FE01,#36FE01);background-repeat:no-repeat;background-position:0 62%;background-size:0% 78%;
+  padding:0 .1em;margin:0 -.02em;border-radius:.14em;-webkit-box-decoration-break:clone;box-decoration-break:clone;
+  transition:background-size .9s cubic-bezier(.65,0,.35,1) .25s,color .35s ease .55s}
+.mk-on .serif{background-size:100% 78%;color:#021B1A}
+.hslide:not(.is-on) .serif{background-size:0% 78%;transition:none}
+@media (prefers-reduced-motion: reduce){h1 .serif,h2 .serif{transition:none}}
+
+/* ---------- botão voltar nas matérias ---------- */
+.ptop{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.back{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px 0 10px;border-radius:999px;border:1px solid var(--line,rgba(2,27,26,.14));color:var(--ink);font-size:13.5px;font-weight:500;text-decoration:none;transition:background-color .25s cubic-bezier(.22,1,.36,1),border-color .25s,color .25s}
+.back svg{width:16px;height:16px;transition:transform .25s cubic-bezier(.22,1,.36,1)}
+.back:hover{background:#36FE01;border-color:#36FE01;color:#021B1A}
+.back:hover svg{transform:translateX(-3px)}
+.back:focus-visible{outline:2px solid #36FE01;outline-offset:2px}
+.ptop .bc{margin:0}
 </style>
 <script>try{var t=localStorage.getItem('gm-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
@@ -746,8 +767,8 @@ section{scroll-margin-top:90px}
   </a>
   <nav class="nav-links" id="navLinks">
     <a href="index.html" data-t="n0">Início</a>
-    <a href="index.html#como" data-t="n3">Como trabalhamos</a>
     <a href="publicacoes.html" data-t="n4">Publicações</a>
+    <a href="index.html#como" data-t="n3">Como trabalhamos</a>
     <a href="index.html#contato" data-t="n5">Contato</a>
   </nav>
   <div class="nav-right">
@@ -763,7 +784,8 @@ section{scroll-margin-top:90px}
 <main id="top" class="sub-main">
   <div class="wrap">
     <div class="phead">
-      <nav class="bc" aria-label="Você está em"><a href="index.html">Início</a><span>/</span><a href="publicacoes.html">Publicações</a><span>/</span><b>Plantão</b></nav>
+      <div class="ptop"><a class="back" href="publicacoes.html" data-back><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Voltar</span></a>
+      <nav class="bc" aria-label="Você está em"><a href="index.html">Início</a><span>/</span><a href="publicacoes.html">Publicações</a><span>/</span><b>Plantão</b></nav></div>
       <h1>Claude Duet trabalha com o app <span class="serif">fechado</span>.</h1>
       <p class="lead">O agente lê seus apps, resume a manhã e só chama quando algo precisa de você.</p>
       <div class="pmeta"><span class="tagpill"><i></i>Plantão</span><span>9 de dezembro de 2026</span><span>Por Guaiamundo</span></div>
@@ -843,6 +865,18 @@ if(w&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
     t.addEventListener('pointerleave',reset);
   });
 })();
+</script>
+
+<script>
+(function(){
+  var hs=[].slice.call(document.querySelectorAll('h1,h2')).filter(function(h){ return h.querySelector('.serif'); });
+  if(!('IntersectionObserver' in window)){ hs.forEach(function(h){ h.classList.add('mk-on'); }); return; }
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('mk-on'); io.unobserve(e.target); } }); },{threshold:.6});
+  hs.forEach(function(h){ if(h.closest('.hslide')) h.classList.add('mk-on'); else io.observe(h); });
+})();
+</script>
+<script>
+document.querySelectorAll('[data-back]').forEach(function(a){ a.addEventListener('click',function(e){ try{ if(document.referrer && new URL(document.referrer).host===location.host && history.length>1){ e.preventDefault(); history.back(); } }catch(_){} }); });
 </script>
 </body>
 </html>

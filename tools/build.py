@@ -81,8 +81,7 @@ def hero(posts):
     cards = ('<button type="button" class="gcard is-brand" data-go="0" style="--ar:1" aria-label="Destaque 1: início"><span class="gbrand">'
              '<svg class="gb-sym" viewBox="0 0 86.96 100" aria-hidden="true"><use href="#gm-sym"/></svg>'
              '<svg class="gb-word" viewBox="0 0 49.008 7" aria-hidden="true"><use href="#word"/></svg></span></button>')
-    thumbs = (f'<button type="button" class="hthumb is-on" data-go="0" aria-label="Destaque 1 de {N}: início" aria-current="true">'
-              '<span class="hthumb-brand"><svg viewBox="0 0 86.96 100" aria-hidden="true"><use href="#gm-sym"/></svg></span><i class="hbar"></i></button>')
+    thumbs = ''
     for k, p in enumerate(feat, 1):
         w, h = jpeg_size(P('img', 'ig', p['id'] + '.jpg'))
         cards += (f'<button type="button" class="gcard" data-go="{k}" style="--ar:{w/h:.4f}" aria-label="Destaque {k+1}: {E(p["title"])}">'
@@ -125,7 +124,8 @@ def post_main(p, k, posts):
     igtxt = f'No Instagram, comente <b>{ask}</b> e receba o material extra no seu direct.' if ask else 'Comente, salve e mande para quem precisa ler isso.'
     return f'''  <div class="wrap">
     <div class="phead">
-      <nav class="bc" aria-label="Você está em"><a href="index.html">Início</a><span>/</span><a href="publicacoes.html">Publicações</a><span>/</span><b>{E(p['tag'])}</b></nav>
+      <div class="ptop"><a class="back" href="publicacoes.html" data-back><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Voltar</span></a>
+      <nav class="bc" aria-label="Você está em"><a href="index.html">Início</a><span>/</span><a href="publicacoes.html">Publicações</a><span>/</span><b>{E(p['tag'])}</b></nav></div>
       <h1>{ital(p['title'])}</h1>
       <p class="lead">{E(p['sub'])}</p>
       <div class="pmeta"><span class="tagpill"><i></i>{E(p['tag'])}</span><span>{dt(p['date'])}</span><span>Por Guaiamundo</span></div>
