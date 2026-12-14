@@ -78,17 +78,15 @@ def hero(posts):
       <div class="hero-ctas"><a href="p-{p['id']}.html" class="btn"><span data-t="x4">Ler a publicação</span><span class="ic"><svg class="arrow"><use href="#arr"/></svg></span></a></div>
     </div>
   </div>'''
-    cards = ('<a class="gcard is-brand" href="#publicacoes" data-go="0" style="--ar:1" aria-label="Ver as publicações recentes"><span class="gbrand">'
-             '<svg class="gb-sym" viewBox="0 0 86.96 100" aria-hidden="true"><use href="#gm-sym"/></svg>'
-             '<svg class="gb-word" viewBox="0 0 49.008 7" aria-hidden="true"><use href="#word"/></svg></span><span class="gglare" aria-hidden="true"></span></a>')
+    cards = ''
     thumbs = ''
     for k, p in enumerate(feat, 1):
         w, h = jpeg_size(P('img', 'ig', p['id'] + '.jpg'))
         cards += (f'<a class="gcard" href="p-{p["id"]}.html" data-go="{k}" style="--ar:{w/h:.4f}" aria-label="Ler: {E(p["title"])}">'
-                  f'<img src="img/ig/{p["id"]}.jpg" alt="" width="{w}" height="{h}" decoding="async"><span class="gglare" aria-hidden="true"></span></a>')
+                  f'<img src="img/ig/{p["id"]}.jpg" alt="" width="{w}" height="{h}" decoding="async"></a>')
         thumbs += (f'<button type="button" class="hthumb" data-go="{k}" aria-label="Destaque {k+1} de {N}: {E(p["title"])}">'
                    f'<img src="img/ig/{p["id"]}.jpg" alt="" loading="lazy"><i class="hbar"></i></button>')
-    gal = f'<div class="hgal" aria-label="Capas das publicações em destaque">{cards}<div class="gcount"><b>01</b> / {N:02d}</div></div>'
+    gal = f'<div class="hgal" aria-label="Capas das publicações em destaque">{cards}<div class="gcount"><b>01</b> / {len(feat):02d}</div></div>'
     rail = f'<nav class="hero-rail" aria-label="Destaques">{thumbs}</nav>'
     return slides + '\n  ' + gal + '\n  ' + rail + '\n'
 
