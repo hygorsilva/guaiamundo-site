@@ -764,6 +764,12 @@ html.cm-lock,html.cm-lock body{overflow:hidden}
 .nic{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 @media (min-width:901px){.nav-links a[aria-current="page"]{background:#36FE01;color:#021B1A}}
 @media (max-width:900px){.nav-links a{gap:12px}.nav-links a[aria-current="page"]{color:#03624C;font-weight:600}[data-theme="dark"] .nav-links a[aria-current="page"]{color:#36FE01}}
+
+/* ---------- menu: ao passar o mouse muda só a cor do texto ---------- */
+@media (min-width:901px){
+  .nav-links a:not([aria-current="page"]):hover,.nav-links a:not([aria-current="page"]):focus-visible{background:transparent;color:#03624C}
+  [data-theme="dark"] .nav-links a:not([aria-current="page"]):hover,[data-theme="dark"] .nav-links a:not([aria-current="page"]):focus-visible{color:#36FE01}
+}
 </style>
 
 <!-- Ícones -->
