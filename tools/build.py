@@ -96,6 +96,26 @@ def hero(posts):
     return slides + '\n  ' + gal + '\n  ' + rail + '\n'
 
 # ---------- página de cada publicação ----------
+ICON_RULES = [  # (ícone pixelado do sprite #tp-<nome>, palavras no título ou na linha de apoio)
+    ('rack',   r'\bSSD\b|\bGPU\b|data ?center|\bWh\b|energia'),
+    ('gov',    r'INSS|governo|Instituto Nacional|minist|gov\.br'),
+    ('case',   r'ocupaç|emprego|demiss'),
+    ('chart',  r'\d+ ?%|pesquisa|estudo'),
+    ('cursor', r'agente|tarefas|\bDuet\b|\bMuse\b'),
+    ('flask',  r'laborat'),
+    ('cap',    r'educa|escola|universid'),
+    ('rocket', r'startup'),
+    ('check',  r'ferramenta|selo'),
+]
+ICON_NAMES = {'spark': 'IA generativa', 'cursor': 'Agentes', 'rocket': 'Startups', 'check': 'Ferramentas', 'chart': 'Dados',
+              'rack': 'Data centers', 'cap': 'Educação', 'gov': 'Governo digital', 'flask': 'Laboratórios', 'case': 'Trabalho e IA'}
+def icon_for(p):
+    if p.get('icon') in ICON_NAMES: return p['icon']
+    txt = p['title'] + ' ' + p['sub']
+    for name, rx in ICON_RULES:
+        if re.search(rx, txt, re.I): return name
+    return 'spark'
+
 URL = re.compile(r'(https?://[^\s)]+)')
 DROP = re.compile(r'^(Salva |Salve |Comente |Quer o passo a passo|Manda para )')
 def para(t):
@@ -125,13 +145,17 @@ def post_main(p, k, posts):
     others = [q for q in posts if q['id'] != p['id']]
     others = others[:3] if k > 2 else others[3:6]
     igtxt = f'No Instagram, comente <b>{ask}</b> e receba o material extra no seu direct.' if ask else 'Comente, salve e mande para quem precisa ler isso.'
+    ic = icon_for(p)
     return f'''  <div class="wrap">
-    <div class="phead">
+    <div class="phead has-ic">
+      <div class="phead-txt">
       <div class="ptop"><a class="back" href="publicacoes.html" data-back><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Voltar</span></a>
       <nav class="bc" aria-label="Você está em"><a href="index.html">Início</a><span>/</span><a href="publicacoes.html">Publicações</a><span>/</span><b>{E(p['tag'])}</b></nav></div>
       <h1>{ital(p['title'])}</h1>
       <p class="lead">{E(p['sub'])}</p>
       <div class="pmeta"><span class="tagpill"><i></i>{E(p['tag'])}</span><span>{dt(p['date'])}</span><span>Por Guaiamundo</span></div>
+      </div>
+      <div class="ptopic" title="{ICON_NAMES[ic]}"><svg viewBox="0 0 9 9" aria-hidden="true"><use href="#tp-{ic}"/></svg><span>{ICON_NAMES[ic]}</span></div>
     </div>
     <article class="article">
       <figure class="cover"><img src="img/ig/{p['id']}.jpg" alt="Capa do post no Instagram: {E(p['title'])}"></figure>

@@ -730,6 +730,16 @@ section{scroll-margin-top:90px}
 .brand-symwrap .brand-sym{visibility:visible !important}
 [data-theme="dark"] .brand-word{color:#F1F7F6}
 [data-theme="dark"] .brand-sym{color:#36FE01}
+
+/* ---------- menu: opção fica verde ao passar o mouse ---------- */
+.nav-links a{border-radius:999px;transition:color .25s cubic-bezier(.22,1,.36,1),background-color .25s cubic-bezier(.22,1,.36,1)}
+@media (min-width:901px){
+  .nav-links{gap:6px}
+  .nav-links a{padding:8px 14px}
+  .nav-links a::after{display:none}
+  .nav-links a:hover,.nav-links a:focus-visible{background:#36FE01;color:#021B1A}
+}
+@media (max-width:900px){.nav-links a:hover,.nav-links a:focus-visible{color:#03624C}[data-theme="dark"] .nav-links a:hover{color:#36FE01}}
 </style>
 
 <!-- Ícones -->
