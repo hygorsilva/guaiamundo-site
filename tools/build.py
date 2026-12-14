@@ -52,17 +52,17 @@ def swap(text, name, new):
 # ---------- cards ----------
 def card_home(p, n):
     d = f' d{n % 3}' if n % 3 else ''
-    return (f'<a href="p-{p["id"]}.html" class="post reveal{d}"><div class="post-img">'
+    return (f'<div class="tilt reveal{d}"><a href="p-{p["id"]}.html" class="post"><div class="post-img">'
             f'<img src="img/ig/{p["id"]}.jpg" alt="Capa do post: {E(p["title"])}" loading="lazy"></div>'
             f'<div class="post-meta"><span>{E(p["tag"])}</span>•<span>{dt(p["date"])}</span></div>'
             f'<h4 class="h4">{E(p["title"])}</h4><p>{E(p["sub"])}</p>'
-            f'<span class="ig"><span data-t="x4">Ler a publicação</span><svg class="arrow"><use href="#arr"/></svg></span></a>')
+            f'<span class="ig"><span data-t="x4">Ler a publicação</span><svg class="arrow"><use href="#arr"/></svg></span><span class="post-glare" aria-hidden="true"></span></a></div>')
 def card_sub(p):
-    return (f'<a href="p-{p["id"]}.html" class="post"><div class="post-img">'
+    return (f'<div class="tilt"><a href="p-{p["id"]}.html" class="post"><div class="post-img">'
             f'<img src="img/ig/{p["id"]}.jpg" alt="Capa do post: {E(p["title"])}" loading="lazy"></div>'
             f'<div class="post-meta"><span>{E(p["tag"])}</span>•<span>{dt(p["date"])}</span></div>'
             f'<h4 class="h4">{E(p["title"])}</h4><p>{E(p["sub"])}</p>'
-            f'<span class="ig">Ler a publicação<svg class="arrow"><use href="#arr"/></svg></span></a>')
+            f'<span class="ig">Ler a publicação<svg class="arrow"><use href="#arr"/></svg></span><span class="post-glare" aria-hidden="true"></span></a></div>')
 
 # ---------- destaques do topo ----------
 def hero(posts):

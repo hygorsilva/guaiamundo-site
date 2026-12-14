@@ -501,6 +501,25 @@ section{scroll-margin-top:90px}
   .step h4{margin:10px 0 6px}
   .step p{font-size:14px}
 }
+
+/* ---------- cards de notícia: inclinação 3D com parallax ao passar o mouse ---------- */
+.tilt{display:block;perspective:900px}
+.tilt>.post{display:block;height:100%;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--lift,0px)) scale(var(--sc,1));
+  box-shadow:calc(var(--sx,0) * 1px) calc(18px + var(--sy,0) * 1px) 50px -30px rgba(2,27,26,var(--sa,0));
+  transition:transform 1000ms cubic-bezier(.22,1,.36,1),box-shadow .8s cubic-bezier(.22,1,.36,1),background-color .25s cubic-bezier(.22,1,.36,1),color .25s cubic-bezier(.22,1,.36,1)}
+.tilt>.post:hover{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--lift,0px)) scale(var(--sc,1))}
+.tilt.is-hover{--lift:-6px;--sc:1.015;--sa:.42}
+.tilt.is-tilting>.post{transition:transform 400ms cubic-bezier(.22,1,.36,1),box-shadow .4s cubic-bezier(.22,1,.36,1),background-color .25s cubic-bezier(.22,1,.36,1),color .25s cubic-bezier(.22,1,.36,1)}
+.tilt .post-img img{transform:translate(var(--ix,0px),var(--iy,0px)) scale(var(--is,1.06));transition:transform 1000ms cubic-bezier(.22,1,.36,1)}
+.tilt.is-hover{--is:1.14}
+.tilt .post-meta,.tilt .post h4,.tilt .post p,.tilt .post .ig{transform:translate(var(--tx,0px),var(--ty,0px));transition:transform 1000ms cubic-bezier(.22,1,.36,1),color .25s cubic-bezier(.22,1,.36,1)}
+.tilt.is-tilting .post-img img,.tilt.is-tilting .post-meta,.tilt.is-tilting .post h4,.tilt.is-tilting .post p,.tilt.is-tilting .post .ig{transition-duration:400ms}
+.post-glare{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;mix-blend-mode:soft-light;border-radius:inherit;
+  background:radial-gradient(circle 120px at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.75),rgba(255,255,255,.08) 55%,rgba(255,255,255,0) 85%),
+             radial-gradient(circle 260px at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.3),rgba(255,255,255,0) 80%);
+  transition:opacity 300ms cubic-bezier(.22,1,.36,1)}
+.tilt.is-hover .post-glare{opacity:.9}
+@media (prefers-reduced-motion: reduce){.tilt>.post,.tilt .post-img img,.tilt .post-meta,.tilt .post h4,.tilt .post p,.tilt .post .ig{transform:none !important;transition:none !important}}
 </style>
 <script>try{var t=localStorage.getItem('gm-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
@@ -726,6 +745,7 @@ section{scroll-margin-top:90px}
     <svg class="brand-word" viewBox="0 0 49.008 7" aria-hidden="true"><use href="#word"/></svg>
   </a>
   <nav class="nav-links" id="navLinks">
+    <a href="index.html" data-t="n0">Início</a>
     <a href="index.html#como" data-t="n3">Como trabalhamos</a>
     <a href="publicacoes.html" data-t="n4">Publicações</a>
     <a href="index.html#contato" data-t="n5">Contato</a>
@@ -760,7 +780,7 @@ section{scroll-margin-top:90px}
   <section class="also">
     <div class="wrap">
       <div class="sec-head"><h2 class="h2">Leia <span class="serif">também</span>.</h2><a href="publicacoes.html" class="btn"><span>Todas as publicações</span><span class="ic"><svg class="arrow"><use href="#arr"/></svg></span></a></div>
-      <div class="posts"><a href="p-Dg0HUpigviC.html" class="post"><div class="post-img"><img src="img/ig/Dg0HUpigviC.jpg" alt="Capa do post: Muse faz 10 tarefas do seu negócio." loading="lazy"></div><div class="post-meta"><span>Guia</span>•<span>11 de dezembro de 2026</span></div><h4 class="h4">Muse faz 10 tarefas do seu negócio.</h4><p>A IA da Meta que vai além do chat e executa tarefas reais para quem vende.</p><span class="ig">Ler a publicação<svg class="arrow"><use href="#arr"/></svg></span></a><a href="p-Dg0Bi7GiW2q.html" class="post"><div class="post-img"><img src="img/ig/Dg0Bi7GiW2q.jpg" alt="Capa do post: Google coloca o Gemini para legendar seu vídeo." loading="lazy"></div><div class="post-meta"><span>AgorAI</span>•<span>11 de dezembro de 2026</span></div><h4 class="h4">Google coloca o Gemini para legendar seu vídeo.</h4><p>O Gemini Transcribe 1 já gera a legenda automática de todos os vídeos do YouTube, incluindo Shorts.</p><span class="ig">Ler a publicação<svg class="arrow"><use href="#arr"/></svg></span></a><a href="p-DgzwtQ5Ahdk.html" class="post"><div class="post-img"><img src="img/ig/DgzwtQ5Ahdk.jpg" alt="Capa do post: INSS testa IA que entende seu jeito de falar." loading="lazy"></div><div class="post-meta"><span>AgorAI</span>•<span>11 de dezembro de 2026</span></div><h4 class="h4">INSS testa IA que entende seu jeito de falar.</h4><p>Teste começa hoje para cerca de 70 mil usuários beta.</p><span class="ig">Ler a publicação<svg class="arrow"><use href="#arr"/></svg></span></a></div>
+      <div class="posts"><div class="tilt"><a href="p-Dg0HUpigviC.html" class="post"><div class="post-img"><img src="img/ig/Dg0HUpigviC.jpg" alt="Capa do post: Muse faz 10 tarefas do seu negócio." loading="lazy"></div><div class="post-meta"><span>Guia</span>•<span>11 de dezembro de 2026</span></div><h4 class="h4">Muse faz 10 tarefas do seu negócio.</h4><p>A IA da Meta que vai além do chat e executa tarefas reais para quem vende.</p><span class="ig">Ler a publicação<svg class="arrow"><use href="#arr"/></svg></span><span class="post-glare" aria-hidden="true"></span></a></div><div class="tilt"><a href="p-Dg0Bi7GiW2q.html" class="post"><div class="post-img"><img src="img/ig/Dg0Bi7GiW2q.jpg" alt="Capa do post: Google coloca o Gemini para legendar seu vídeo." loading="lazy"></div><div class="post-meta"><span>AgorAI</span>•<span>11 de dezembro de 2026</span></div><h4 class="h4">Google coloca o Gemini para legendar seu vídeo.</h4><p>O Gemini Transcribe 1 já gera a legenda automática de todos os vídeos do YouTube, incluindo Shorts.</p><span class="ig">Ler a publicação<svg class="arrow"><use href="#arr"/></svg></span><span class="post-glare" aria-hidden="true"></span></a></div><div class="tilt"><a href="p-DgzwtQ5Ahdk.html" class="post"><div class="post-img"><img src="img/ig/DgzwtQ5Ahdk.jpg" alt="Capa do post: INSS testa IA que entende seu jeito de falar." loading="lazy"></div><div class="post-meta"><span>AgorAI</span>•<span>11 de dezembro de 2026</span></div><h4 class="h4">INSS testa IA que entende seu jeito de falar.</h4><p>Teste começa hoje para cerca de 70 mil usuários beta.</p><span class="ig">Ler a publicação<svg class="arrow"><use href="#arr"/></svg></span><span class="post-glare" aria-hidden="true"></span></a></div></div>
     </div>
   </section>
 </main>
@@ -796,6 +816,33 @@ if(w&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   const go=()=>import('./js/logo3d.js?v=16').then(m=>m.default(w)).catch(e=>console.warn('logo 3D indisponível',e));
   if(document.readyState==='complete')setTimeout(go,150);else addEventListener('load',()=>setTimeout(go,150),{once:true});
 }
+</script>
+
+<script>
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var MAX=16; // inclinação máxima, em graus, nas bordas do card
+  document.querySelectorAll('.tilt').forEach(function(t){
+    function reset(){ t.classList.remove('is-hover','is-tilting'); ['--rx','--ry','--ix','--iy','--tx','--ty','--sx','--sy'].forEach(function(k){ t.style.removeProperty(k); }); }
+    t.addEventListener('pointermove',function(e){
+      if(e.pointerType!=='mouse') return;
+      var r=t.getBoundingClientRect(), px=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)), py=Math.min(1,Math.max(0,(e.clientY-r.top)/r.height));
+      var dx=px-.5, dy=py-.5;
+      t.classList.add('is-hover','is-tilting');
+      t.style.setProperty('--ry',(dx*MAX).toFixed(2)+'deg');
+      t.style.setProperty('--rx',(-dy*MAX).toFixed(2)+'deg');
+      t.style.setProperty('--ix',(-dx*18).toFixed(1)+'px');   // imagem ao fundo anda contra o cursor
+      t.style.setProperty('--iy',(-dy*18).toFixed(1)+'px');
+      t.style.setProperty('--tx',(dx*6).toFixed(1)+'px');     // texto à frente anda com o cursor
+      t.style.setProperty('--ty',(dy*6).toFixed(1)+'px');
+      t.style.setProperty('--sx',(-dx*28).toFixed(1));       // a sombra cai para o lado oposto
+      t.style.setProperty('--sy',(-dy*20).toFixed(1));
+      t.style.setProperty('--gx',(px*100).toFixed(1)+'%');
+      t.style.setProperty('--gy',(py*100).toFixed(1)+'%');
+    });
+    t.addEventListener('pointerleave',reset);
+  });
+})();
 </script>
 </body>
 </html>

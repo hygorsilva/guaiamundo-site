@@ -501,6 +501,25 @@ section{scroll-margin-top:90px}
   .step h4{margin:10px 0 6px}
   .step p{font-size:14px}
 }
+
+/* ---------- cards de notícia: inclinação 3D com parallax ao passar o mouse ---------- */
+.tilt{display:block;perspective:900px}
+.tilt>.post{display:block;height:100%;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--lift,0px)) scale(var(--sc,1));
+  box-shadow:calc(var(--sx,0) * 1px) calc(18px + var(--sy,0) * 1px) 50px -30px rgba(2,27,26,var(--sa,0));
+  transition:transform 1000ms cubic-bezier(.22,1,.36,1),box-shadow .8s cubic-bezier(.22,1,.36,1),background-color .25s cubic-bezier(.22,1,.36,1),color .25s cubic-bezier(.22,1,.36,1)}
+.tilt>.post:hover{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--lift,0px)) scale(var(--sc,1))}
+.tilt.is-hover{--lift:-6px;--sc:1.015;--sa:.42}
+.tilt.is-tilting>.post{transition:transform 400ms cubic-bezier(.22,1,.36,1),box-shadow .4s cubic-bezier(.22,1,.36,1),background-color .25s cubic-bezier(.22,1,.36,1),color .25s cubic-bezier(.22,1,.36,1)}
+.tilt .post-img img{transform:translate(var(--ix,0px),var(--iy,0px)) scale(var(--is,1.06));transition:transform 1000ms cubic-bezier(.22,1,.36,1)}
+.tilt.is-hover{--is:1.14}
+.tilt .post-meta,.tilt .post h4,.tilt .post p,.tilt .post .ig{transform:translate(var(--tx,0px),var(--ty,0px));transition:transform 1000ms cubic-bezier(.22,1,.36,1),color .25s cubic-bezier(.22,1,.36,1)}
+.tilt.is-tilting .post-img img,.tilt.is-tilting .post-meta,.tilt.is-tilting .post h4,.tilt.is-tilting .post p,.tilt.is-tilting .post .ig{transition-duration:400ms}
+.post-glare{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;mix-blend-mode:soft-light;border-radius:inherit;
+  background:radial-gradient(circle 120px at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.75),rgba(255,255,255,.08) 55%,rgba(255,255,255,0) 85%),
+             radial-gradient(circle 260px at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.3),rgba(255,255,255,0) 80%);
+  transition:opacity 300ms cubic-bezier(.22,1,.36,1)}
+.tilt.is-hover .post-glare{opacity:.9}
+@media (prefers-reduced-motion: reduce){.tilt>.post,.tilt .post-img img,.tilt .post-meta,.tilt .post h4,.tilt .post p,.tilt .post .ig{transform:none !important;transition:none !important}}
 </style>
 </head>
 <body>
@@ -688,6 +707,7 @@ section{scroll-margin-top:90px}
     <svg class="brand-word" viewBox="0 0 49.008 7" aria-hidden="true"><use href="#word"/></svg>
   </a>
   <nav class="nav-links" id="navLinks">
+    <a href="#top" data-t="n0">Início</a>
     <a href="#como" data-t="n3">Como trabalhamos</a>
     <a href="#publicacoes" data-t="n4">Publicações</a>
     <a href="#contato" data-t="n5">Contato</a>
@@ -820,7 +840,7 @@ section{scroll-margin-top:90px}
       <p class="lead reveal d1" data-t="x2">As últimas publicações da Guaiamundo, com o texto completo de cada post.</p>
     </div>
     <div class="posts"><!--gm:recent:start-->
-      <a href="p-Dg0HUpigviC.html" class="post reveal"><div class="post-img"><img src="img/ig/Dg0HUpigviC.jpg" alt="Capa do post: Muse faz 10 tarefas do seu negócio." loading="lazy"></div><div class="post-meta"><span>Guia</span>•<span>11 de dezembro de 2026</span></div><h4 class="h4">Muse faz 10 tarefas do seu negócio.</h4><p>A IA da Meta que vai além do chat e executa tarefas reais para quem vende.</p><span class="ig"><span data-t="x4">Ler a publicação</span><svg class="arrow"><use href="#arr"/></svg></span></a><a href="p-Dg0Bi7GiW2q.html" class="post reveal d1"><div class="post-img"><img src="img/ig/Dg0Bi7GiW2q.jpg" alt="Capa do post: Google coloca o Gemini para legendar seu vídeo." loading="lazy"></div><div class="post-meta"><span>AgorAI</span>•<span>11 de dezembro de 2026</span></div><h4 class="h4">Google coloca o Gemini para legendar seu vídeo.</h4><p>O Gemini Transcribe 1 já gera a legenda automática de todos os vídeos do YouTube, incluindo Shorts.</p><span class="ig"><span data-t="x4">Ler a publicação</span><svg class="arrow"><use href="#arr"/></svg></span></a><a href="p-DgzwtQ5Ahdk.html" class="post reveal d2"><div class="post-img"><img src="img/ig/DgzwtQ5Ahdk.jpg" alt="Capa do post: INSS testa IA que entende seu jeito de falar." loading="lazy"></div><div class="post-meta"><span>AgorAI</span>•<span>11 de dezembro de 2026</span></div><h4 class="h4">INSS testa IA que entende seu jeito de falar.</h4><p>Teste começa hoje para cerca de 70 mil usuários beta.</p><span class="ig"><span data-t="x4">Ler a publicação</span><svg class="arrow"><use href="#arr"/></svg></span></a><a href="p-DgyQhg0AmA2.html" class="post reveal"><div class="post-img"><img src="img/ig/DgyQhg0AmA2.jpg" alt="Capa do post: Claude Duet sai da lista de espera." loading="lazy"></div><div class="post-meta"><span>AgorAI</span>•<span>10 de dezembro de 2026</span></div><h4 class="h4">Claude Duet sai da lista de espera.</h4><p>A Anthropic tirou o agente do trabalho da fase de testes. Quem assina Pro, Max, Ultra ou Team já pode usar, sem convite.</p><span class="ig"><span data-t="x4">Ler a publicação</span><svg class="arrow"><use href="#arr"/></svg></span></a><a href="p-Dgx7CPAjkJV.html" class="post reveal d1"><div class="post-img"><img src="img/ig/Dgx7CPAjkJV.jpg" alt="Capa do post: Chefe do Claude é Pessoa do Ano da Time." loading="lazy"></div><div class="post-meta"><span>AgorAI</span>•<span>10 de dezembro de 2026</span></div><h4 class="h4">Chefe do Claude é Pessoa do Ano da Time.</h4><p>Anúncio da TIME, 10 de dezembro de 2026.</p><span class="ig"><span data-t="x4">Ler a publicação</span><svg class="arrow"><use href="#arr"/></svg></span></a><a href="p-Dgxb1UijsWr.html" class="post reveal d2"><div class="post-img"><img src="img/ig/Dgxb1UijsWr.jpg" alt="Capa do post: Meta traz o Muse para o Brasil." loading="lazy"></div><div class="post-meta"><span>AgorAI</span>•<span>10 de dezembro de 2026</span></div><h4 class="h4">Meta traz o Muse para o Brasil.</h4><p>O agente da Meta executa tarefas por você: compara preço, compra e organiza a agenda.</p><span class="ig"><span data-t="x4">Ler a publicação</span><svg class="arrow"><use href="#arr"/></svg></span></a>
+      <div class="tilt reveal"><a href="p-Dg0HUpigviC.html" class="post"><div class="post-img"><img src="img/ig/Dg0HUpigviC.jpg" alt="Capa do post: Muse faz 10 tarefas do seu negócio." loading="lazy"></div><div class="post-meta"><span>Guia</span>•<span>11 de dezembro de 2026</span></div><h4 class="h4">Muse faz 10 tarefas do seu negócio.</h4><p>A IA da Meta que vai além do chat e executa tarefas reais para quem vende.</p><span class="ig"><span data-t="x4">Ler a publicação</span><svg class="arrow"><use href="#arr"/></svg></span><span class="post-glare" aria-hidden="true"></span></a></div><div class="tilt reveal d1"><a href="p-Dg0Bi7GiW2q.html" class="post"><div class="post-img"><img src="img/ig/Dg0Bi7GiW2q.jpg" alt="Capa do post: Google coloca o Gemini para legendar seu vídeo." loading="lazy"></div><div class="post-meta"><span>AgorAI</span>•<span>11 de dezembro de 2026</span></div><h4 class="h4">Google coloca o Gemini para legendar seu vídeo.</h4><p>O Gemini Transcribe 1 já gera a legenda automática de todos os vídeos do YouTube, incluindo Shorts.</p><span class="ig"><span data-t="x4">Ler a publicação</span><svg class="arrow"><use href="#arr"/></svg></span><span class="post-glare" aria-hidden="true"></span></a></div><div class="tilt reveal d2"><a href="p-DgzwtQ5Ahdk.html" class="post"><div class="post-img"><img src="img/ig/DgzwtQ5Ahdk.jpg" alt="Capa do post: INSS testa IA que entende seu jeito de falar." loading="lazy"></div><div class="post-meta"><span>AgorAI</span>•<span>11 de dezembro de 2026</span></div><h4 class="h4">INSS testa IA que entende seu jeito de falar.</h4><p>Teste começa hoje para cerca de 70 mil usuários beta.</p><span class="ig"><span data-t="x4">Ler a publicação</span><svg class="arrow"><use href="#arr"/></svg></span><span class="post-glare" aria-hidden="true"></span></a></div><div class="tilt reveal"><a href="p-DgyQhg0AmA2.html" class="post"><div class="post-img"><img src="img/ig/DgyQhg0AmA2.jpg" alt="Capa do post: Claude Duet sai da lista de espera." loading="lazy"></div><div class="post-meta"><span>AgorAI</span>•<span>10 de dezembro de 2026</span></div><h4 class="h4">Claude Duet sai da lista de espera.</h4><p>A Anthropic tirou o agente do trabalho da fase de testes. Quem assina Pro, Max, Ultra ou Team já pode usar, sem convite.</p><span class="ig"><span data-t="x4">Ler a publicação</span><svg class="arrow"><use href="#arr"/></svg></span><span class="post-glare" aria-hidden="true"></span></a></div><div class="tilt reveal d1"><a href="p-Dgx7CPAjkJV.html" class="post"><div class="post-img"><img src="img/ig/Dgx7CPAjkJV.jpg" alt="Capa do post: Chefe do Claude é Pessoa do Ano da Time." loading="lazy"></div><div class="post-meta"><span>AgorAI</span>•<span>10 de dezembro de 2026</span></div><h4 class="h4">Chefe do Claude é Pessoa do Ano da Time.</h4><p>Anúncio da TIME, 10 de dezembro de 2026.</p><span class="ig"><span data-t="x4">Ler a publicação</span><svg class="arrow"><use href="#arr"/></svg></span><span class="post-glare" aria-hidden="true"></span></a></div><div class="tilt reveal d2"><a href="p-Dgxb1UijsWr.html" class="post"><div class="post-img"><img src="img/ig/Dgxb1UijsWr.jpg" alt="Capa do post: Meta traz o Muse para o Brasil." loading="lazy"></div><div class="post-meta"><span>AgorAI</span>•<span>10 de dezembro de 2026</span></div><h4 class="h4">Meta traz o Muse para o Brasil.</h4><p>O agente da Meta executa tarefas por você: compara preço, compra e organiza a agenda.</p><span class="ig"><span data-t="x4">Ler a publicação</span><svg class="arrow"><use href="#arr"/></svg></span><span class="post-glare" aria-hidden="true"></span></a></div>
       <!--gm:recent:end--></div>
     <div class="more reveal"><a href="publicacoes.html" class="btn"><span data-t="x3">Ver todas as publicações</span><span class="ic"><svg class="arrow"><use href="#arr"/></svg></span></a></div>
   </div>
@@ -845,55 +865,6 @@ section{scroll-margin-top:90px}
   </div>
 </section>
 
-<!-- ======================= (05) PRINCÍPIOS ======================= -->
-<section class="pad">
-  <div class="wrap">
-    <div class="princ-head">
-      <div class="reveal">
-        <div class="label"><span>(03)</span> <b style="font-weight:inherit" data-t="r0">Princípios</b></div>
-        <h2 class="h2" data-t="r1">Como a gente olha</h2>
-      </div>
-      <h3 class="h3 scrub" data-scrub data-t="r2">Nem deslumbre nem medo. Toda notícia responde à mesma pergunta: o que isso muda na prática?</h3>
-    </div>
-    <div class="rows" id="rows">
-      <div class="row reveal">
-        <button class="row-btn" aria-expanded="false"><span class="num-c">01</span><span><small data-t="r3">Sem hype</small><span class="h4" data-t="r4">Toda notícia responde: o que isso muda na prática?</span></span></button>
-        <div class="row-body"><div><div class="row-content">
-          <div class="mini"><b>?</b><div><strong data-t="r5">A pergunta de toda pauta</strong><span data-t="r6">E daí? O que muda no seu negócio, no seu trabalho, na sua cidade.</span></div></div>
-          <div><p class="lead" style="max-width:44ch" data-t="r7">Lançamento grande não é motivo para espanto, nem para pânico. A gente explica o que aconteceu, para quem importa e o que ainda é só promessa.</p></div>
-        </div></div></div>
-      </div>
-      <div class="row open reveal d1">
-        <button class="row-btn" aria-expanded="true"><span class="num-c">02</span><span><small data-t="r8">Testado antes</small><span class="h4" data-t="r9">Ferramenta só é indicada depois de usada em trabalho de verdade.</span></span></button>
-        <div class="row-body"><div><div class="row-content">
-          <div class="mini"><b>Toca</b><div><strong>Na Toca</strong><span data-t="r10">A editoria que testa ferramentas em negócio de verdade</span></div></div>
-          <div>
-            <div class="big"><b data-t="r11">Não prestou?</b><small data-t="r12">A gente<br>diz</small></div>
-            <div class="row-foot">
-              <p data-t="r13">Indicação na Guaiamundo vem de uso, não de anúncio. Quando a ferramenta falha, isso também vira conteúdo.</p>
-              <a href="#publicacoes" class="btn dark sm"><span data-t="x40">Ver as publicações</span><span class="ic"><svg class="arrow"><use href="#arr"/></svg></span></a>
-            </div>
-          </div>
-        </div></div></div>
-      </div>
-      <div class="row reveal d2">
-        <button class="row-btn" aria-expanded="false"><span class="num-c">03</span><span><small data-t="r15">Perto de você</small><span class="h4" data-t="r16">Tecnologia também se faz perto de casa.</span></span></button>
-        <div class="row-body"><div><div class="row-content">
-          <div class="mini"><b>Local</b><div><strong>Olhar Local</strong><span data-t="r17">Quem está fazendo IA na sua cidade, contado de perto</span></div></div>
-          <div><p class="lead" style="max-width:44ch" data-t="r18">Startups, laboratórios, salas de aula e prefeituras: a gente mostra quem está fazendo, com nome, cidade e resultado.</p></div>
-        </div></div></div>
-      </div>
-      <div class="row reveal d3">
-        <button class="row-btn" aria-expanded="false"><span class="num-c">04</span><span><small data-t="r19">Fonte na mão</small><span class="h4" data-t="r20">Fonte citada, número checado, anúncio tratado como anúncio.</span></span></button>
-        <div class="row-body"><div><div class="row-content">
-          <div class="mini"><b>↗</b><div><strong data-t="r21">Fonte sempre linkada</strong><span data-t="r22">Você confere o que a gente leu</span></div></div>
-          <div><p class="lead" style="max-width:44ch" data-t="r23">Número sem fonte não entra. Quando a gente erra, corrige no próprio texto, com data e o que mudou.</p></div>
-        </div></div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ======================= (06) PUBLICAÇÕES ======================= -->
 
 
@@ -901,7 +872,7 @@ section{scroll-margin-top:90px}
 <section id="contato" class="pad">
   <div class="wrap contact">
     <div class="reveal">
-      <div class="label"><span>(04)</span> <b style="font-weight:inherit" data-t="x5">Contato</b></div>
+      <div class="label"><span>(03)</span> <b style="font-weight:inherit" data-t="x5">Contato</b></div>
       <h2 class="h2" data-t="k1">Tem IA acontecendo perto de <span class="serif">você</span>?</h2>
       <p class="lead" data-t="k2">Startup, laboratório, empresa, prefeitura, sala de aula. Se tem IA sendo usada perto de você, a gente quer saber. Mande a pauta: a gente lê tudo e responde.</p>
       <div class="clist">
@@ -977,7 +948,7 @@ section{scroll-margin-top:90px}
       x0:'Latest stories',x1:'What we’ve been <span class="serif">reporting</span>.',x2:'The latest Guaiamundo stories, with the full text of each post.',x3:'See all stories',x4:'Read the story',x5:'Contact',x7:'EMAIL',x9:'WHAT WE COVER',x10:'From global launches to what happens in your city',x11:'The newsroom answers',x12:'No support bot: every tip is read by a person.',x13:'Send us a tip',x14:'A few details help us report faster.',x15:'Your name',x17:'City',x18:'Where AI is being used',x19:'Who is doing it, what the AI does, since when. If you have a link, paste it here.',x21:'Lab or university',x22:'Company or shop',x23:'Government or city hall',x24:'Classroom',x25:'Not sure yet',x26:'When you send, your email app opens with the message ready for pauta@guaiamundo.com.br.',x27:'Send tip',x28:'Message ready in your email app. Just check it and send.',x29:'What happens <span class="serif">next</span>.',x30:'Every tip follows the same path until it becomes, or doesn’t become, a story.',x31:'01 — READING',x32:'The newsroom reads your message',x33:'Every tip is read by a person. If something is missing, we reply with questions.',x34:'02 — REPORTING',x35:'We go to the source',x36:'Talking to the people doing it, documents, public data. An announcement without context is not news.',x37:'03 — PUBLISHING',x38:'It becomes a story, with credit',x39:'If the story holds up, it runs on Instagram and on the site, with the source linked.',x40:'See the stories',
       p9:'So what?',
       p8:'What?',
-      n1:'About',n2:'Beats',n3:'How we work',n4:'Stories',n5:'Contact',
+      n1:'About',n2:'Beats',n0:'Home', n3:'How we work',n4:'Stories',n5:'Contact',
       h0:'AI and tech news, without the hype',h1:'AI for your business, <span class="serif">all in one place</span>',
       h2:'Guaiamundo explains artificial intelligence and technology without the hype: the launches, the tools and the decisions that change your business, your work and your city.',h3:'Read the stories',
       m0:'EVERY WEEK',m1:'A Maré: the week in AI, in one email',m2:'What changed in AI and tech around the world, what happened near you and one tool worth trying.',m3:'Your best email',m4:'Sign me up',m5:'The @ or the domain is missing. Check the email and try again.',m6:'Almost there. Confirm in your inbox so we know it’s really you.',m7:'Once a week, free. Unsubscribe in one click.',
@@ -1007,7 +978,7 @@ section{scroll-margin-top:90px}
       p7:'¿Funciona?',
       p9:'¿Y qué?',
       p8:'¿Qué?',
-      n1:'Sobre',n2:'Secciones',n3:'Cómo trabajamos',n4:'Publicaciones',n5:'Contacto',
+      n1:'Sobre',n2:'Secciones',n0:'Inicio', n3:'Cómo trabajamos',n4:'Publicaciones',n5:'Contacto',
       h0:'Noticias de IA y tecnología, sin hype',h1:'IA para tu negocio, <span class="serif">en un solo lugar</span>',
       h2:'Guaiamundo explica inteligencia artificial y tecnología sin hype: los lanzamientos, las herramientas y las decisiones que cambian tu negocio, tu trabajo y tu ciudad.',h3:'Leer las publicaciones',
       m0:'CADA SEMANA',m1:'A Maré: la semana de la IA en un solo correo',m2:'Lo que cambió en IA y tecnología en el mundo, lo que pasó cerca de ti y una herramienta que vale la pena probar.',m3:'Tu mejor correo',m4:'Quiero recibirla',m5:'Falta la @ o el dominio. Revisa el correo e inténtalo de nuevo.',m6:'Casi listo. Confirma en tu correo para saber que eres tú.',m7:'Una vez por semana, gratis. Te das de baja con un clic.',
@@ -1460,6 +1431,33 @@ if(w&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
   const go=()=>import('./js/logo3d.js?v=16').then(m=>m.default(w)).catch(e=>console.warn('logo 3D indisponível',e));
   if(document.readyState==='complete')setTimeout(go,150);else addEventListener('load',()=>setTimeout(go,150),{once:true});
 }
+</script>
+
+<script>
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var MAX=16; // inclinação máxima, em graus, nas bordas do card
+  document.querySelectorAll('.tilt').forEach(function(t){
+    function reset(){ t.classList.remove('is-hover','is-tilting'); ['--rx','--ry','--ix','--iy','--tx','--ty','--sx','--sy'].forEach(function(k){ t.style.removeProperty(k); }); }
+    t.addEventListener('pointermove',function(e){
+      if(e.pointerType!=='mouse') return;
+      var r=t.getBoundingClientRect(), px=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)), py=Math.min(1,Math.max(0,(e.clientY-r.top)/r.height));
+      var dx=px-.5, dy=py-.5;
+      t.classList.add('is-hover','is-tilting');
+      t.style.setProperty('--ry',(dx*MAX).toFixed(2)+'deg');
+      t.style.setProperty('--rx',(-dy*MAX).toFixed(2)+'deg');
+      t.style.setProperty('--ix',(-dx*18).toFixed(1)+'px');   // imagem ao fundo anda contra o cursor
+      t.style.setProperty('--iy',(-dy*18).toFixed(1)+'px');
+      t.style.setProperty('--tx',(dx*6).toFixed(1)+'px');     // texto à frente anda com o cursor
+      t.style.setProperty('--ty',(dy*6).toFixed(1)+'px');
+      t.style.setProperty('--sx',(-dx*28).toFixed(1));       // a sombra cai para o lado oposto
+      t.style.setProperty('--sy',(-dy*20).toFixed(1));
+      t.style.setProperty('--gx',(px*100).toFixed(1)+'%');
+      t.style.setProperty('--gy',(py*100).toFixed(1)+'%');
+    });
+    t.addEventListener('pointerleave',reset);
+  });
+})();
 </script>
 </body>
 </html>
