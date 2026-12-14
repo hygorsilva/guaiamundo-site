@@ -50,15 +50,20 @@ def swap(text, name, new):
     return text[:i + len(a)] + new + text[j:]
 
 # ---------- cards ----------
+def tagkey(t):
+    t = t.lower()
+    return 'guia' if 'guia' in t else ('agorai' if 'agorai' in t else re.sub(r'[^a-z0-9]+', '-', t))
+
 def card_home(p, n):
     d = f' d{n % 3}' if n % 3 else ''
-    return (f'<div class="tilt reveal{d}"><a href="p-{p["id"]}.html" class="post"><div class="post-img">'
+    out = ' is-out' if n >= RECENT else ''
+    return (f'<div class="tilt reveal{d}{out}" data-tag="{tagkey(p["tag"])}"><a href="p-{p["id"]}.html" class="post"><div class="post-img">'
             f'<img src="img/ig/{p["id"]}.jpg" alt="Capa do post: {E(p["title"])}" loading="lazy"></div>'
             f'<div class="post-meta"><span>{E(p["tag"])}</span>•<span>{dt(p["date"])}</span></div>'
             f'<h4 class="h4">{E(p["title"])}</h4><p>{E(p["sub"])}</p>'
             f'<span class="ig"><span data-t="x4">Ler a publicação</span><svg class="arrow"><use href="#arr"/></svg></span><span class="post-glare" aria-hidden="true"></span></a></div>')
 def card_sub(p):
-    return (f'<div class="tilt"><a href="p-{p["id"]}.html" class="post"><div class="post-img">'
+    return (f'<div class="tilt" data-tag="{tagkey(p["tag"])}"><a href="p-{p["id"]}.html" class="post"><div class="post-img">'
             f'<img src="img/ig/{p["id"]}.jpg" alt="Capa do post: {E(p["title"])}" loading="lazy"></div>'
             f'<div class="post-meta"><span>{E(p["tag"])}</span>•<span>{dt(p["date"])}</span></div>'
             f'<h4 class="h4">{E(p["title"])}</h4><p>{E(p["sub"])}</p>'
@@ -144,6 +149,30 @@ def post_main(p, k, posts):
     </div>
   </section>'''
 
+PAGES = [('guaiaguia', 'GuaiaGUIA', 'Guias práticos de IA para o seu negócio.'),
+         ('editorial', 'Editorial', 'Como a Guaiamundo escolhe, apura e publica.')]
+def soon_main(name, desc, body_d, claw_d):
+    return f'''  <div class="wrap">
+    <div class="phead">
+      <div class="ptop"><a class="back" href="index.html" data-back><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Voltar</span></a>
+      <nav class="bc" aria-label="Você está em"><a href="index.html">Início</a><span>/</span><b>{E(name)}</b></nav></div>
+    </div>
+    <section class="soon" aria-labelledby="soonTitle">
+      <div class="soon-art" aria-hidden="true">
+        <svg class="soon-crab" viewBox="-14 -14 115 128">
+          <g class="soon-body"><path fill="currentColor" d="{body_d}"/></g>
+          <path class="soon-claw" fill="currentColor" d="{claw_d}"/>
+          <g class="soon-snip"><path d="M44 2 36 -8"/><path d="M50 0 50 -11"/><path d="M56 2 64 -8"/></g>
+        </svg>
+        <span class="soon-shadow"></span>
+      </div>
+      <p class="soon-kicker">{E(name)}</p>
+      <h1 id="soonTitle">Em <span class="serif">construção</span>.</h1>
+      <p class="lead">{E(desc)} Esta página está sendo montada. Enquanto isso, leia as publicações mais recentes.</p>
+      <a class="btn" href="publicacoes.html"><span>Ver as publicações</span><span class="ic"><svg class="arrow"><use href="#arr"/></svg></span></a>
+    </section>
+  </div>'''
+
 def main():
     posts = json.load(open(P('data', 'posts.json'), encoding='utf-8'))
     ids = [p['id'] for p in posts]
@@ -154,7 +183,7 @@ def main():
         if not os.path.exists(P('img', 'ig', p['id'] + '.jpg')): sys.exit(f'falta a capa img/ig/{p["id"]}.jpg')
     idx = open(P('index.html'), encoding='utf-8').read()
     idx = swap(idx, 'hero', hero(posts))
-    idx = swap(idx, 'recent', '\n      ' + ''.join(card_home(p, n) for n, p in enumerate(posts[:RECENT])) + '\n      ')
+    idx = swap(idx, 'recent', '\n      ' + ''.join(card_home(p, n) for n, p in enumerate(posts)) + '\n      ')
     open(P('index.html'), 'w', encoding='utf-8').write(idx)
     pub = open(P('publicacoes.html'), encoding='utf-8').read()
     pub = swap(pub, 'list', '\n      ' + ''.join(card_sub(p) for p in posts) + '\n      ')
@@ -164,6 +193,12 @@ def main():
         page = (tpl.replace('{{TITLE}}', E(p['title'].rstrip('.') + ' — Guaiamundo'))
                    .replace('{{DESC}}', E(p['sub'])).replace('{{MAIN}}', post_main(p, k, posts)))
         open(P(f'p-{p["id"]}.html'), 'w', encoding='utf-8').write(page)
+    m = re.search(r'<svg class="brand-sym"[^>]*><path fill="currentColor" d="([^"]+)"/><path class="claw" fill="currentColor" d="([^"]+)"/></svg>', tpl)
+    if not m: sys.exit('símbolo do logo não encontrado no modelo')
+    for slug, name, desc in PAGES:
+        page = (tpl.replace('{{TITLE}}', E(name + ' — Guaiamundo')).replace('{{DESC}}', E(desc))
+                   .replace('{{MAIN}}', soon_main(name, desc, m.group(1), m.group(2))))
+        open(P(slug + '.html'), 'w', encoding='utf-8').write(page)
     print(f'ok: {len(posts)} publicações, {min(FEATURED, len(posts))} destaques, {min(RECENT, len(posts))} recentes')
 
 if __name__ == '__main__':

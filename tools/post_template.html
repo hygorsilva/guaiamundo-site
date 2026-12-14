@@ -534,6 +534,36 @@ section{scroll-margin-top:90px}
 .back:hover svg{transform:translateX(-3px)}
 .back:focus-visible{outline:2px solid #36FE01;outline-offset:2px}
 .ptop .bc{margin:0}
+
+/* ---------- filtros das publicações ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:-8px 0 28px}
+.chip{height:38px;padding:0 18px;border-radius:999px;border:1px solid var(--line,rgba(2,27,26,.14));background:transparent;color:var(--ink);font:inherit;font-size:14px;font-weight:500;cursor:pointer;transition:background-color .25s cubic-bezier(.22,1,.36,1),border-color .25s,color .25s}
+.chip:hover{border-color:#36FE01}
+.chip.is-on{background:#36FE01;border-color:#36FE01;color:#021B1A}
+.chip:focus-visible{outline:2px solid #36FE01;outline-offset:2px}
+.tilt.is-out{display:none}
+.tilt.is-in{animation:chipIn .5s cubic-bezier(.22,1,.36,1) both}
+@keyframes chipIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.posts-empty{grid-column:1/-1;padding:40px 0;color:var(--muted)}
+@media (prefers-reduced-motion: reduce){.tilt.is-in{animation:none}}
+
+/* ---------- páginas em construção ---------- */
+.soon{display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px 0 120px}
+.soon-art{position:relative;width:180px;height:200px;margin-bottom:28px;color:#03624C}
+[data-theme="dark"] .soon-art{color:#36FE01}
+.soon-crab{width:100%;height:100%;overflow:visible;animation:soonBob 2.4s ease-in-out infinite}
+.soon-claw{transform-box:view-box;transform-origin:61px 58px;animation:soonSnip 2.4s cubic-bezier(.55,0,.25,1) infinite}
+.soon-snip path{fill:none;stroke:#36FE01;stroke-width:3.5;stroke-linecap:round;opacity:0;transform-box:view-box;transform-origin:50px 2px;animation:soonSpark 2.4s ease-out infinite}
+[data-theme="dark"] .soon-snip path{stroke:#F1F7F6}
+.soon-shadow{position:absolute;left:50%;bottom:-14px;width:110px;height:12px;margin-left:-55px;border-radius:50%;background:rgba(2,27,26,.14);filter:blur(4px);animation:soonShadow 2.4s ease-in-out infinite}
+@keyframes soonSnip{0%,38%{transform:rotate(0)}46%{transform:rotate(-34deg)}52%{transform:rotate(-2deg)}60%{transform:rotate(-34deg)}70%,100%{transform:rotate(0)}}
+@keyframes soonSpark{0%,44%{opacity:0;transform:scale(.6)}47%{opacity:1;transform:scale(1)}53%{opacity:0;transform:scale(1.2)}58%{opacity:0;transform:scale(.6)}61%{opacity:1;transform:scale(1)}68%,100%{opacity:0;transform:scale(1.2)}}
+@keyframes soonBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes soonShadow{0%,100%{transform:scaleX(1);opacity:1}50%{transform:scaleX(.82);opacity:.7}}
+.soon-kicker{margin:0 0 10px;font-size:13px;font-weight:600;color:var(--muted)}
+.soon h1{font-size:clamp(44px,7vw,92px);line-height:1;letter-spacing:-.045em;font-weight:500;margin:0 0 18px}
+.soon .lead{max-width:46ch;margin:0 auto 30px}
+@media (prefers-reduced-motion: reduce){.soon-crab,.soon-claw,.soon-snip path,.soon-shadow{animation:none}}
 </style>
 <script>try{var t=localStorage.getItem('gm-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
@@ -768,7 +798,8 @@ section{scroll-margin-top:90px}
   <nav class="nav-links" id="navLinks">
     <a href="index.html" data-t="n0">Início</a>
     <a href="publicacoes.html" data-t="n4">Publicações</a>
-    <a href="index.html#como" data-t="n3">Como trabalhamos</a>
+    <a href="guaiaguia.html">GuaiaGUIA</a>
+    <a href="editorial.html">Editorial</a>
     <a href="index.html#contato" data-t="n5">Contato</a>
   </nav>
   <div class="nav-right">
