@@ -197,6 +197,17 @@ def soon_main(name, desc, body_d, claw_d):
     </section>
   </div>'''
 
+def stamp_links():
+    """Põe ?v=<data e hora> nos links internos entre páginas. Cada publicação gera endereços novos,
+    então o navegador busca a versão atual em vez de mostrar a página guardada no cache (o GitHub Pages guarda por 10 min)."""
+    import datetime, glob
+    v = datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%d%H%M')
+    rx = re.compile(r'href="((?:index|publicacoes|guaiaguia|editorial|p-[\w-]+)\.html)(?:\?v=\w+)?(#[^"]*)?"')
+    for f in glob.glob(P('*.html')):
+        t = open(f, encoding='utf-8').read()
+        n = rx.sub(lambda m: f'href="{m.group(1)}?v={v}{m.group(2) or ""}"', t)
+        if n != t: open(f, 'w', encoding='utf-8').write(n)
+
 def main():
     posts = json.load(open(P('data', 'posts.json'), encoding='utf-8'))
     ids = [p['id'] for p in posts]
@@ -225,6 +236,7 @@ def main():
                    .replace('{{MAIN}}', soon_main(name, desc, m.group(1), m.group(2))))
         page = page.replace(f'data-nav="{slug}"', f'data-nav="{slug}" aria-current="page"', 1)
         open(P(slug + '.html'), 'w', encoding='utf-8').write(page)
+    stamp_links()
     print(f'ok: {len(posts)} publicações, {min(FEATURED, len(posts))} destaques, {min(RECENT, len(posts))} recentes')
 
 if __name__ == '__main__':
