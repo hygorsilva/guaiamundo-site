@@ -1,5 +1,45 @@
 [
  {
+  "id": "Dg5r3otD_sf",
+  "date": "2026-12-13",
+  "tag": "AgorAI",
+  "title": "Recife ganha o Instituto Nacional de IA, com R$ 120 milhões.",
+  "sub": "O INIA nasce no Porto Digital, com supercomputação e pesquisa aplicada.",
+  "cap": "Recife ganha o Instituto Nacional de IA, com R$ 120 milhões.\n\nO lançamento do Instituto Nacional de Inteligência Artificial (INIA) está anunciado para esta segunda-feira (14/12), às 15h, no NERD Porto Digital, no Bairro do Recife, na agenda da ministra da Ciência, Tecnologia e Inovação, Luciana Santos.\n\nO instituto faz parte do Plano Brasileiro de Inteligência Artificial e nasce com R$ 120 milhões do Fundo Nacional de Desenvolvimento Científico e Tecnológico (FNDCT), repassados pela Finep, sob gestão do Porto Digital. A proposta é juntar supercomputação, pesquisa aplicada e suporte para transformar estudos científicos em novos negócios de base tecnológica, com pesquisadores da região no centro.\n\nO INIA é a maior parte de um pacote anunciado de R$ 145 milhões em investimentos para Pernambuco, que também inclui pesquisa na UFPE e inovação territorial no interior do estado.\n\nE aqui, o que muda? Para quem empreende por aqui, ter o instituto nacional de IA no Recife significa formação, eventos, editais e pesquisa acontecendo perto de casa — não só no eixo Sudeste. Lançamento não é operação plena: o passo prático agora é acompanhar os editais e programas do Porto Digital e do INIA.\n\nRessalva honesta: até a publicação deste post, os detalhes circulam a partir da agenda oficial divulgada e da cobertura de veículos locais; a gente acompanha a confirmação no lançamento.\n\nManda para quem precisa saber disso. Salva para acompanhar os próximos passos. Comente RECIFE e receba no direct o roteiro para acompanhar as oportunidades do Porto Digital e do INIA.\n\nFonte: Brasil Inovador e Taís Paranhos, dez/2026, sobre agenda do MCTI."
+ },
+ {
+  "id": "Dg49HtZjpkL",
+  "date": "2026-12-13",
+  "tag": "AgorAI",
+  "title": "44% dos brasileiros começam o presente de Natal na IA.",
+  "sub": "Sua loja aparece na resposta?",
+  "cap": "44% dos brasileiros começam o presente de Natal na IA.\n\nÉ o maior índice entre os mercados pesquisados pela Criteo, bem acima da média global de 27% (Consumer Sentiment Insights, dez/2026, com 10,5 mil consumidores). E 92% dos brasileiros costumam comprar presente de fim de ano.\n\nNa prática: antes de ir à loja ou abrir o site, quase metade do cliente pergunta à IA \"o que eu dou de presente até R$ 150?\". A IA monta a resposta com o que encontra publicado. Se a sua loja não aparece nessa resposta, ela nem entra na lista.\n\nO que a IA lê da sua loja: descrição completa do produto, preço, cidade, prazo, avaliação de quem já comprou e um link que funciona. Loja que só posta foto sem legenda fica invisível nessa conversa.\n\nFaltam 12 dias para o Natal. Ainda dá tempo de arrumar a vitrine que a IA lê.\n\nSalva para arrumar sua loja hoje. Manda para quem vende e precisa aparecer nessa resposta.\n\nComente NATAL que eu te mando no direct o checklist passo a passo.\n\nFonte: E-commerce Update, 04/12/2026, sobre pesquisa Criteo (dez/2026)."
+ },
+ {
+  "id": "Dg3xMeoj1sG",
+  "date": "2026-12-12",
+  "tag": "AgorAI",
+  "title": "ESPM: 19,2 milhões em ocupações que a IA pode substituir.",
+  "sub": "Exposição não é demissão.",
+  "cap": "ESPM: 19,2 milhões em ocupações que a IA pode substituir.\n\nA segunda edição do estudo \"Impacto da Inteligência Artificial sobre as Ocupações no Brasil\", do PRISMA, observatório da ESPM, estima que 40,9% dos trabalhadores brasileiros estão em ocupações com alta exposição à IA (ESPM/PRISMA, dez/2026, base no Censo 2022 do IBGE, com 85,1 milhões de ocupados).\n\nDentro disso, 22,5% — cerca de 19,2 milhões de pessoas — estão em atividades em que a IA tende a substituir, e não só ajudar. Outros 18,4% (15,7 milhões) estão em ocupações em que a IA funciona como ferramenta de apoio (ESPM/PRISMA, dez/2026).\n\nO risco se concentra em apoio administrativo, comércio e atendimento ao público. Mulheres (29,4%) e jovens de 14 a 24 anos (32%) são os perfis mais expostos (ESPM/PRISMA, dez/2026).\n\nExposição não é demissão: o estudo mede o quanto a tarefa pode ser automatizada, não quantos empregos vão acabar. E as matérias não trouxeram recorte regional.\n\nPara quem vende e atende por aqui, a leitura prática é esta: a parte repetida do dia — responder a mesma pergunta, conferir o mesmo pedido — é a que a IA já faz. Quem aprende a usar a IA nessa rotina vira a pessoa que supervisiona a máquina.\n\nManda para quem trabalha com atendimento ou comércio. Salva para reler com calma.\n\nFonte: IT Forum, 11/12/2026, sobre estudo ESPM/PRISMA (dez/2026)."
+ },
+ {
+  "id": "Dg2zZ5fjoak",
+  "date": "2026-12-12",
+  "tag": "AgorAI",
+  "title": "Rode IA no seu SSD em vez de GPU.",
+  "sub": "A MiniMax liberou um jeito grátis de rodar IA com SSD em vez de memória de GPU.",
+  "cap": "A chinesa MiniMax liberou de graça um jeito de rodar IA com SSD no lugar da memória da GPU. O nome é MFlashKV.\n\nQuando um modelo conversa com você, ele guarda tudo o que já foi dito num cache. Esse cache fica na memória HBM, colada no chip da GPU, que custa uns US$ 220 por GB. O SSD custa US$ 1,25 por GB — 176 vezes menos. O problema sempre foi a velocidade: buscar dado no SSD no meio de uma resposta trava a GPU.\n\nO truque é prever o futuro: o modelo calcula com duas camadas de antecedência quais pedaços do cache vai precisar, e o SSD já entrega enquanto a GPU trabalha.\n\nNo teste da MiniMax, com 768 conversas ao mesmo tempo, o SSD fez 38,5 mil tokens por segundo, contra 38,8 mil só com a memória da GPU. Com 1.152 conversas, a memória da GPU lotou e a velocidade despencou — com o SSD, subiu para 47,6 mil.\n\nRessalva honesta: é coisa de data center — o teste usou 32 SSDs em 4 servidores — e os números são da própria MiniMax, ainda sem verificação independente. O código saiu aberto, licença MIT, no GitHub.\n\nPara quem empreende por aqui, o recado é de custo: se rodar IA fica mais barato, os serviços de IA ficam mais baratos também — e quem aprende a usar sai na frente. Vale acompanhar, sem pressa de comprar hardware.\n\nO que você acha disso?\n\nFoto: data center do CERN.\n\nFonte: MiniMax / GitHub MFlashKV — https://github.com/MiniMax-AI/MFlashKV"
+ },
+ {
+  "id": "Dg2c_nMj0gM",
+  "date": "2026-12-12",
+  "tag": "AgorAI",
+  "title": "GPT-6.3 Astra trabalha por mais de um dia.",
+  "sub": "Plus, Pro e Business ganham 3x mais uso, sem pagar mais.",
+  "cap": "GPT-6.3 Astra trabalha por mais de um dia.\n\nA OpenAI lançou nesta sexta-feira (11/12) o GPT-6.3 Astra, o novo modelo mais forte do ChatGPT. Ele chega para quem paga Plus, Pro e Business com 3x mais uso do que o modelo anterior, sem aumentar o preço (OpenAI, 11/12/2026).\n\nA novidade que muda o uso: o GPT-6.3 Astra ouve e vê o vídeo direto. Antes, a IA lia a transcrição e quadros soltos. Agora o GPT-6.3 Astra percebe o tom da voz, o som de fundo e o movimento na tela (OpenAI, 11/12/2026).\n\nNo modo persistente, o GPT-6.3 Astra trabalha sozinho por horas, às vezes mais de um dia, testando e corrigindo a própria tentativa. Nos testes da OpenAI, o GPT-6.3 Astra fez 67,3% no Terminal-Bench 4.1, a US$ 4,40 por tarefa (OpenAI, 11/12/2026). São números da própria empresa, ainda sem confirmação independente.\n\nPara quem vende pelo vídeo por aqui, dá para mandar a gravação de um atendimento, de uma live ou do produto e pedir a análise do que foi dito e mostrado, sem transcrever na mão. Só confira a resposta: preço e número continuam por sua conta.\n\nSalva para testar depois com um vídeo seu. Manda para quem paga ChatGPT e ainda não viu.\n\nComente ASTRA e receba o passo a passo para testar o GPT-6.3 Astra com um vídeo ou áudio seu no ChatGPT.\n\nFonte: OpenAI, 11/12/2026."
+ },
+ {
   "id": "Dg0HUpigviC",
   "date": "2026-12-11",
   "tag": "Guia",
