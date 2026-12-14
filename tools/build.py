@@ -216,12 +216,14 @@ def main():
     for k, p in enumerate(posts):
         page = (tpl.replace('{{TITLE}}', E(p['title'].rstrip('.') + ' — Guaiamundo'))
                    .replace('{{DESC}}', E(p['sub'])).replace('{{MAIN}}', post_main(p, k, posts)))
+        page = page.replace('data-nav="publicacoes"', 'data-nav="publicacoes" aria-current="page"', 1)
         open(P(f'p-{p["id"]}.html'), 'w', encoding='utf-8').write(page)
     m = re.search(r'<svg class="brand-sym"[^>]*><path fill="currentColor" d="([^"]+)"/><path class="claw" fill="currentColor" d="([^"]+)"/></svg>', tpl)
     if not m: sys.exit('símbolo do logo não encontrado no modelo')
     for slug, name, desc in PAGES:
         page = (tpl.replace('{{TITLE}}', E(name + ' — Guaiamundo')).replace('{{DESC}}', E(desc))
                    .replace('{{MAIN}}', soon_main(name, desc, m.group(1), m.group(2))))
+        page = page.replace(f'data-nav="{slug}"', f'data-nav="{slug}" aria-current="page"', 1)
         open(P(slug + '.html'), 'w', encoding='utf-8').write(page)
     print(f'ok: {len(posts)} publicações, {min(FEATURED, len(posts))} destaques, {min(RECENT, len(posts))} recentes')
 
